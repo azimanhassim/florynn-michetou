@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Michetou Achievement Report</title>
+<title>Florynn Jaynice Jacob, Individual Assignment</title>
 <style>
 @font-face{font-family:Gaegu;font-weight:700;font-display:swap;src:url(gaegu.woff2) format("woff2")}
 /* ---------- 1. Shared tokens and reusable components ---------- */
@@ -163,6 +163,18 @@ h2{font-size:clamp(38px,5.4vw,64px)}.big{font-size:clamp(66px,8vw,104px)}.card{b
 @media(max-width:480px){#here{visibility:hidden}}
 @media(max-width:600px){.head .txt{text-align:left}.copy{gap:9px}.zoom{width:min(92vw,46svh)}.draft{position:sticky}}
 @media print{.mo body .rv{opacity:1!important;transform:none!important}}
+/* ---------- 5. Readable pictures ---------- */
+.copy p,.good p,.head p,figcaption,footer p{text-wrap:pretty}.copy p:not(.sub),.good p{text-wrap:balance}
+.two .photo .pic.has img{max-height:none}.photo .pic.has{background:var(--cream)}.tri{align-items:start}
+body:not(.edit) .photo.filled .pic{cursor:zoom-in}
+.photo.filled figcaption{min-height:44px;padding-right:108px;display:flex;align-items:center}.edit .photo.filled figcaption{padding-right:0}
+.see{position:absolute;right:12px;bottom:12px;min-height:44px;padding:4px 16px;border:2px solid var(--brown);border-radius:99px;background:#fffcf7f2;color:var(--brown);font:700 15px/1.2 Nunito,sans-serif;cursor:pointer}
+.edit .see,.photo.empty .see{display:none}.see:focus-visible{outline:3px solid var(--brown);outline-offset:3px}
+#view{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#3a241bf2;overflow:hidden}
+#pan{width:100%;height:100%;overflow:auto;display:grid;place-items:safe center;padding:70px 12px 16px;overscroll-behavior:contain}
+#full{max-width:100%;max-height:calc(100dvh - 90px);display:block;border-radius:6px;cursor:zoom-in}
+#pan.near{place-items:start}#pan.near #full{max-width:none;max-height:none;width:max(820px,min(100%,1400px));margin-inline:auto;cursor:zoom-out}
+#shut{position:fixed;right:14px;top:12px;z-index:2}
 </style>
 </head>
 <body>
@@ -219,8 +231,9 @@ h2{font-size:clamp(38px,5.4vw,64px)}.big{font-size:clamp(66px,8vw,104px)}.card{b
 </section>
 <div id="pages"></div>
 <div class="band" id="pagerBand" style="padding-bottom:28px"><div class="in"><div class="pager" id="pager"></div></div></div>
-<footer class="band"><div class="in"><svg><use href="#mascot"/></svg><div><h3>Michetou</h3><p>Small Bites, Big Joy.</p><p>Mini cheesekut and mantou buttermilk. Individual Achievement Report for a university entrepreneurship project.</p></div></div></footer>
+<footer class="band"><div class="in"><svg><use href="#mascot"/></svg><div><h3>Michetou</h3><p>Small Bites, Big Joy.</p><p>Individual assignment by Florynn Jaynice Jacob (BI25110350), Group 15, Section 13 APK.</p><p>UW00302 Asas Pembudayaan Keusahawanan, Universiti Malaysia Sabah.<br>Lecturer: Dr Thara Atikah binti Zainal.</p></div></div></footer>
 </main>
+<dialog id="view" aria-label="Enlarged picture"><button class="btn" id="shut" type="button">Close</button><div id="pan"><img id="full" alt=""></div></dialog>
 
 <script>
 {
@@ -271,7 +284,7 @@ const wait=t=>`<p class="wait">${t}</p>`;
 const KEYS=['name', 'studentId', 'programme', 'course', 'lecturer', 'group', 'role', 'job-1', 'job-2', 'job-3', 'job-4', 'job-5', 'job-6', 'sale-1', 'sale-2', 'sale-3', 'sale-4', 'learn-intro', 'learn-k', 'learn-s', 'learn-a', 'story-1', 'story-2', 'story-3', 'story-4', 'story-5'];
 const guide=t=>`<div class="guide"><b>Idea to think about, not shown to readers</b>${t}</div>`;
 const icon=n=>`<svg aria-hidden="true"><use href="#${n}"/></svg>`;
-const photo=(key,cap,ic='cup')=>`<figure class="photo empty" data-p="${key}" data-i="${ic}"><div class="pic"></div><figcaption>${cap}</figcaption><div class="tools"><button class="btn" data-del="${key}">Remove photo</button></div></figure>`;
+const photo=(key,cap,ic='cup')=>`<figure class="photo empty" data-p="${key}" data-i="${ic}"><div class="pic"></div><button class="see" type="button" aria-label="Enlarge: ${cap}">Enlarge</button><figcaption>${cap}</figcaption><div class="tools"><button class="btn" data-del="${key}">Remove photo</button></div></figure>`;
 const head=(t,p,w)=>`<header class="band head"><div class="in"><div class="txt"><h1>${t}</h1><p>${p}</p>${w?`<div class="guide"><b>Marks for this section: ${w}</b></div>`:''}</div>${icon('mascot')}</div></header>`;
 const band=(html,c='')=>`<div class="band ${c}"><div class="in">${html}</div></div>`;
 const $=id=>document.getElementById(id);
@@ -347,7 +360,7 @@ const PAGES=[
 ['publicity','Publicity','My job scope',()=>head('Publicity','My job scope in MICHETOU.','10%')
 +band(split('p-publicity','Florynn, Publicity',JOBS.map((t,i)=>`<div><h3>${t}</h3>${blank('job-'+(i+1),t)}</div>`).join('')))],
 ['sales','Go-eCommerce Report','Sales and expenses',()=>head('Go-eCommerce Report','Sales, expenses and profit.','10%')
-+band(`<div class="two">${photo('go-1','Monthly performance','bowl')}${photo('go-2','Yearly performance','bowl')}</div><p>The entries follow our group's projected figures, shared among eight members.</p>`)],
++band(`<div class="two">${photo('go-1','Monthly performance: sales RM223.70, expenses RM181.96, profit RM41.74','bowl')}${photo('go-2','Yearly performance: sales RM223.70, expenses RM181.96, profit RM41.74','bowl')}</div><p>The entries follow our group's projected figures, shared among eight members.</p>`)],
 ['personal','Personal Sales Achievement & Contribution','What I contributed',()=>head('Personal Sales Achievement & Contribution','What I contributed to MICHETOU.','10%')
 +band(split('p-sales','Personal achievement',paras('sale-',4)),'pinkb')],
 ['learning','Learning Experiences','Knowledge, skills, attitude',()=>head('Learning Experiences','Grow, learn, improve.','45%, the biggest section')
@@ -442,6 +455,13 @@ pop.forEach(e=>{e.classList.add('rv');const k=[...e.parentElement.children].filt
 if('IntersectionObserver'in window){const io=new IntersectionObserver(l=>l.forEach(x=>{if(!x.isIntersecting)return;io.unobserve(x.target);x.target.classList.add('in-view');setTimeout(()=>x.target.classList.add('done'),1300);if(!still.matches)x.target.querySelectorAll('.big').forEach(count)}),{rootMargin:'0px 0px -8% 0px'});pop.forEach(e=>io.observe(e))}else pop.forEach(e=>e.classList.add('in-view'));
 const motion=()=>root.classList.toggle('mo',!still.matches);still.addEventListener?.('change',()=>{motion();ask()});motion();document.addEventListener('load',ask,true);addEventListener('load',()=>{if(location.hash.length>1)go()});
 addEventListener('hashchange',go);live=true;go();ask();
+/* ---------- Enlarge a picture: opens big enough to read, tap it to switch between whole picture and close up ---------- */
+const view=$('view'),pan=$('pan'),full=$('full');
+const size=(near,x=.5,y=0)=>{pan.classList.toggle('near',near);pan.scrollTo(pan.scrollWidth*x-pan.clientWidth/2,pan.scrollHeight*y-pan.clientHeight/2)};
+document.addEventListener('click',e=>{const f=e.target.closest('.photo.filled');if(!f||document.body.classList.contains('edit')||!e.target.closest('.pic,.see'))return;
+ const m=f.querySelector('.pic img');if(!m)return;full.src=m.src;full.alt=m.alt;view.showModal();full.decode().catch(()=>{}).then(()=>size(innerWidth<700,0,0))});
+full.onclick=e=>{const b=full.getBoundingClientRect();size(!pan.classList.contains('near'),(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height)};
+$('shut').onclick=()=>view.close();pan.onclick=e=>{if(e.target===pan)view.close()};
 $('toggle').onclick=()=>menu(!$('menu').classList.contains('open'));
 $('menu').onclick=e=>e.target.closest('a')&&menu(false);
 document.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>$(b.dataset.to).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
