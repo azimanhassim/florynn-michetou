@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Michetou Achievement Report</title>
+<style>
+@font-face{font-family:Gaegu;font-weight:700;font-display:swap;src:url(gaegu.woff2) format("woff2")}
+/* ---------- 1. Shared tokens and reusable components ---------- */
+:root{color-scheme:light;--pink:#F7C9CC;--cream:#FFF5E8;--beige:#EAD5B7;--brown:#80513D;--peach:#F5D2BD;--ink:#4E2F23;--white:#FFFCF7;
+--check:repeating-linear-gradient(0deg,#f7c9cc99 0 14px,#0000 14px 28px),repeating-linear-gradient(90deg,#f7c9cc99 0 14px,#0000 14px 28px);--shadow:0 8px 22px #80513d22}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 16.5px/1.65 Nunito,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gaegu,"Comic Sans MS",cursive;font-weight:700;color:var(--ink);line-height:1.02;margin:0;text-wrap:balance}
+h1,h2,h3,.sub,.logo,.big,.doors b{letter-spacing:-.045em;word-spacing:-.14em;-webkit-text-stroke:.7px currentColor}
+h1{font-size:clamp(46px,6.4vw,70px)}h2{font-size:clamp(37px,4.4vw,48px)}h3{font-size:31px}
+p{margin:0;max-width:68ch}a{color:var(--brown)}svg{display:block}
+button,a{-webkit-tap-highlight-color:transparent}:focus-visible{outline:3px solid var(--brown);outline-offset:3px;border-radius:8px}
+.band{padding:clamp(34px,5vw,64px) clamp(18px,4.5vw,64px)}.in{max-width:1120px;margin:auto;display:grid;gap:26px}
+.white{background:var(--white)}.pinkb{background:var(--pink)}.peachb{background:var(--peach)}.beigeb{background:var(--beige)}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.tri{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}
+.two{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start}
+.card{background:var(--white);border-radius:26px;padding:24px;box-shadow:var(--shadow);display:grid;gap:12px;align-content:start;transition:transform .2s}
+.white .card{background:var(--cream)}
+.card:hover{transform:translateY(-4px)}
+.blank{display:block;border:2px dashed #b98a72;background:#fbe5d8;border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.5;color:#6b4030;max-width:68ch}
+.blank.s{display:inline-block;padding:2px 12px}
+.mine{white-space:pre-line}
+.lab{font-weight:800;font-size:15px;color:var(--brown);display:block;margin-bottom:4px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:8px 22px;border-radius:99px;border:2px solid var(--brown);background:var(--white);color:var(--ink);font:700 16px Nunito,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn.on,.btn[aria-pressed=true]{background:var(--brown);color:#fff}
+.photo{margin:0;background:#fff;border-radius:8px;padding:12px 12px 14px;box-shadow:var(--shadow);position:relative;transition:transform .2s}
+.photo:hover{transform:rotate(-1deg)}
+.photo::before{content:"";position:absolute;top:-10px;left:50%;width:84px;height:22px;margin-left:-42px;background:#f7c9ccdd;transform:rotate(-3deg)}
+.photo .pic{aspect-ratio:4/3;display:grid;place-content:center;justify-items:center;gap:4px;text-align:center;padding:14px;border-radius:4px;background:var(--check),var(--cream);font-weight:700;font-size:14px;overflow:hidden}
+.photo .pic span{background:var(--white);border-radius:99px;padding:3px 12px}.photo .pic svg{width:62px;height:62px}
+.photo img{width:100%;height:100%;object-fit:cover;grid-area:1/1}.photo .pic.has{padding:0;display:block}
+figcaption{padding-top:10px;font-size:14.5px;line-height:1.4}
+.head{background:var(--check),var(--white);border-bottom:3px dashed var(--brown)}
+.head .in{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.head .txt{background:var(--white);border-radius:28px;padding:24px 28px;display:grid;gap:10px;box-shadow:var(--shadow);justify-self:start}
+.head svg{width:clamp(84px,17vw,180px);height:clamp(94px,19vw,200px)}
+.slot{display:block;white-space:pre-line;overflow-wrap:anywhere}
+.slot textarea,.slot input{width:100%;font:400 16px/1.5 Nunito,sans-serif;color:var(--ink);background:#fbe5d8;border:2px dashed #b98a72;border-radius:14px;padding:10px 14px;min-height:46px;display:block;resize:vertical;field-sizing:content}
+.slot textarea{min-height:96px}.slot.filled textarea,.slot.filled input{background:#fff;border-style:solid;border-color:var(--beige)}
+.slot ::placeholder{color:#6b4030;opacity:1}.key{font-size:14px;font-weight:800;color:var(--brown);display:block}
+.guide{display:none;background:var(--cream);border-radius:14px;padding:12px 16px;font-size:15px;line-height:1.5}.white .guide,.know .guide{background:#f7ead9}.edit .guide{display:block}.guide b{display:block;color:var(--brown)}
+body:not(.edit) .ans:not(:has(.filled)){display:none}.photo .pic.has{aspect-ratio:auto}.photo .pic.has img{height:auto;max-height:560px;object-fit:contain}.shot .pic{aspect-ratio:auto;min-height:260px}.shot .pic.has{min-height:0}.shot img{height:auto;object-fit:contain}[hidden]{display:none!important}
+.wait{display:none;font-weight:700;color:var(--brown)}.pend{display:none}
+body:not(.edit) :is(.w,.only,.photo.empty,dl div):is(.empty,:has(>.slot.empty),:has(>dd>.slot.empty)){display:none}
+body:not(.edit) .need:not(:has(.filled)) .wait,body:not(.edit) .receipt:has(.empty) p.wait{display:block}
+body:not(.edit) .receipt .slot.empty .pend{display:inline-block;background:var(--cream);border:1.5px solid var(--beige);border-radius:99px;padding:1px 12px;font-size:15px}
+.receipt .slot{flex:0 1 150px;text-align:right}
+.pic input{position:absolute;opacity:0;width:1px;height:1px}.pic .btn{min-height:44px;padding:6px 18px;font-size:15px}.tools{display:none;gap:8px;flex-wrap:wrap;padding-top:10px}.edit .photo.filled .tools{display:flex}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- 2. Navigation shell ---------- */
+.side{background:var(--white);z-index:9;position:sticky;top:0;border-bottom:3px solid var(--pink);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 38px/1 Gaegu,cursive}
+.logo i{width:50px;height:50px;border-radius:50%;background:var(--pink);display:grid;place-content:center;border:2px dashed var(--brown)}.logo svg{width:36px;height:40px}
+#menu{display:none;width:100%;padding:8px 0;max-height:calc(100dvh - 80px);overflow:auto}#menu.open{display:grid}
+#menu a{padding:9px 16px;min-height:44px;border-radius:14px;text-decoration:none;color:var(--ink);font-weight:700;display:flex;align-items:center;gap:10px}
+#menu a svg{width:18px;height:18px;opacity:.35;flex:none}
+#menu a:hover{background:var(--cream)}#menu a[aria-current]{background:var(--pink)}#menu a[aria-current] svg{opacity:1}
+.draft{display:none;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:8;background:var(--peach);padding:8px clamp(18px,4.5vw,64px);font-size:14.5px;font-weight:700}
+.edit .page{display:none}.edit .page.show{display:block}.page{scroll-margin-top:64px}body:not(.edit) #pagerBand{display:none}body:not(.edit) .page:not(#p-home) h1{font-size:clamp(40px,5vw,56px)}
+.pager{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.draft.on{display:flex}#state{flex:1 1 0}.draft .btn{min-height:44px;padding:4px 18px;font-size:15px}@media(max-width:1039px){.side{position:relative}}
+footer{background:var(--check),var(--white);border-top:3px dashed var(--brown)}
+footer .in{background:var(--white);border-radius:28px;padding:24px;grid-template-columns:auto minmax(0,1fr);align-items:center;box-shadow:var(--shadow)}
+footer svg{width:84px;height:92px}
+
+/* ---------- 3. Page specific ---------- */
+.hero{background:var(--pink);position:relative;overflow:hidden}
+.awn{height:64px;background:repeating-linear-gradient(90deg,var(--white) 0 44px,#e9a3a9 44px 88px);-webkit-mask:linear-gradient(#000 0 0) top/100% 42px no-repeat,radial-gradient(circle at 22px 0,#000 21.5px,#0000 22px) 0 42px/44px 22px repeat-x;mask:linear-gradient(#000 0 0) top/100% 42px no-repeat,radial-gradient(circle at 22px 0,#000 21.5px,#0000 22px) 0 42px/44px 22px repeat-x}
+.hero .in{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:end;gap:10px 30px;padding:28px clamp(18px,4.5vw,64px) 0;max-width:1240px}
+.hero .say{display:grid;gap:16px;align-self:center;padding-bottom:22px;justify-items:start}
+.hero .say p{font-size:18px}.hero .say .sub{font:700 31px/1.1 Gaegu,cursive}
+.hero .scene{width:100%;height:auto;max-width:620px;margin:auto auto 0;overflow:visible}
+.counter{height:58px;background:var(--check),var(--white);border-top:8px solid var(--brown);position:relative}
+.float{animation:bob 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
+.doors{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.doors a{background:var(--cream);border-radius:20px;padding:16px 18px;text-decoration:none;color:var(--ink);transition:transform .2s;border:2px solid var(--beige)}
+.doors a:hover{transform:translateY(-4px);background:var(--pink)}.doors b{font:700 28px/1.05 Gaegu,cursive;display:block}.doors span{font-size:15px}
+.prod{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center}.prod svg{width:120px;height:120px}
+.profile{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));display:grid;gap:30px;align-items:center;background:var(--white);border-radius:32px;padding:clamp(20px,4vw,40px);box-shadow:var(--shadow)}
+.profile .pic{aspect-ratio:1}dl{margin:0;display:grid;gap:10px}dl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;border-bottom:2px dotted var(--beige);padding-bottom:9px}dt{font-weight:800;color:var(--brown)}dd{margin:0}
+.big{font:700 70px/1 Gaegu,cursive;color:var(--ink)}
+.scroll{overflow-x:auto;border-radius:22px;box-shadow:var(--shadow);background:var(--white)}
+table{border-collapse:collapse;width:100%;font-size:15.5px}th,td{padding:13px 16px;text-align:left;border-bottom:2px dotted var(--beige);font-variant-numeric:tabular-nums;vertical-align:top}
+thead th{background:var(--pink);font-weight:800;border:0}tbody th{font-weight:800;background:var(--white)}tr:last-child>*{border-bottom:0}
+.wide{min-width:680px}.wide th:first-child{position:sticky;left:0;width:150px}
+td em{font-style:normal;background:var(--cream);border:1.5px solid var(--beige);border-radius:99px;padding:1px 11px;font-size:14.5px;white-space:nowrap}td mark{background:var(--pink);color:inherit;font-weight:800;border-radius:99px;padding:2px 11px}
+.bar{display:grid;grid-template-columns:82px minmax(0,1fr);gap:10px;align-items:center;font-size:15px;min-height:34px}
+.bar div{display:flex;align-items:center;gap:8px}.bar i{height:22px;background:var(--beige);border:2px solid var(--brown);border-radius:0 7px 7px 0;flex:none}.bar.top i{background:var(--pink)}.bar.top b{font-weight:800}.bar b{font-weight:600;white-space:nowrap}
+.receipt{background:#fff;padding:28px 24px 36px;box-shadow:var(--shadow);display:grid;gap:6px;--z:12px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%}
+.receipt div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:2px dashed var(--beige);font-weight:800;font-size:18px;align-items:center}
+.line{list-style:none;margin:0;padding:0;display:grid}
+.line li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:18px;padding-bottom:26px;position:relative}
+.line li:not(:last-child)::before{content:"";position:absolute;left:27px;top:52px;bottom:0;border-left:4px dotted var(--brown)}
+.line li>svg{width:58px;height:46px}.line .card{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px 26px}
+.story{display:grid;gap:22px 34px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));align-items:center}
+.story .note{background:repeating-linear-gradient(#0000 0 33px,#ead5b7 33px 35px),var(--white);border-radius:10px 26px 26px 10px;border-left:12px solid var(--pink);padding:26px 24px;box-shadow:var(--shadow);display:grid;gap:14px}
+.story:nth-child(even)>:first-child{order:2}
+.know{display:grid;gap:18px 34px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));background:var(--white);border-radius:26px;padding:clamp(20px,3vw,32px);box-shadow:var(--shadow)}
+.know>div{display:grid;gap:12px;align-content:start}
+.jump{display:flex;gap:10px;flex-wrap:wrap}
+.lead{font-size:18.5px}
+@media(max-width:600px){.head .in{grid-template-columns:minmax(0,1fr)}.head .in>svg{display:none}.head .txt{padding:20px;justify-self:stretch}footer .in{grid-template-columns:minmax(0,1fr)}.prod{grid-template-columns:84px minmax(0,1fr)}.prod svg{width:84px;height:84px}.wide th:first-child{width:118px}th,td{padding:11px 12px}.line li{grid-template-columns:38px minmax(0,1fr);gap:10px}.line li>svg{width:38px;height:32px}.line li:not(:last-child)::before{left:17px;top:38px}dl div{grid-template-columns:1fr;gap:3px}}
+@media print{.side,.draft,.pager,.jump{display:none!important}body{display:block}.page{display:block;break-before:page}}
+[data-app][hidden],#filters .btn[hidden]{display:none!important}
+
+/* ---------- 4. Apple-style motion on top of the same bakery look ---------- */
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(nunito-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(nunito-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:900;font-display:swap;src:url(nunito-latin-900-normal.woff2) format("woff2")}
+html{scroll-padding-top:62px;background:var(--cream)}body{font-size:17.5px}
+.side{position:sticky;top:0;z-index:9;border:0;background:#fffcf7d9;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);padding:5px clamp(14px,4vw,40px);min-height:60px;gap:0 14px}
+.side::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:#e9a3a9;transform:scaleX(var(--pr,0));transform-origin:0 50%}
+.logo{font-size:34px}.logo i{width:44px;height:44px}.logo svg{width:31px;height:35px}
+#here{flex:1;text-align:right;font-size:15px;font-weight:700;color:var(--brown);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#toggle{min-height:44px;padding:4px 20px}
+#menu.open{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:2px;padding:10px 0 16px}
+.draft{top:60px}
+.band{padding-block:clamp(44px,7vw,100px)}.in{gap:30px}.page{scroll-margin-top:58px}
+.head{padding-block:clamp(70px,11vw,150px)}body:not(.edit) .page:not(#p-home) h1{font-size:clamp(46px,8vw,100px)}.head .txt{padding:clamp(22px,3.4vw,44px)}.head .txt>p{font-size:clamp(18px,1.9vw,23px)}
+h2{font-size:clamp(38px,5.4vw,64px)}.big{font-size:clamp(66px,8vw,104px)}.card{border-radius:30px}.card h2,.receipt h2{font-size:clamp(34px,3.6vw,44px)}
+#p-completed .grid{align-items:start}#p-completed .grid,.two>.card{grid-auto-flow:row}
+.photo .pic.has{overflow:hidden}
+.lesson .slot{font:700 clamp(32px,5vw,58px)/1.12 Gaegu,cursive;letter-spacing:-.04em;word-spacing:-.08em}.edit .lesson .slot{font:inherit;letter-spacing:0;word-spacing:0}
+.stage{display:grid;justify-items:center;text-align:center;overflow:hidden;padding:30px 18px}
+.hero{overflow:visible}.hero .stage{background:var(--pink);gap:10px;position:relative;padding:0}.hero .awn{width:100%}
+.copy{display:grid;gap:12px;justify-items:center;padding:14px 18px 0}.copy h1{font-size:min(clamp(48px,8.6vw,112px),12svh)}.copy .sub{font:700 clamp(27px,2.8vw,38px)/1.05 Gaegu,cursive}.copy p:not(.sub){font-size:clamp(16px,1.35vw,19px);line-height:1.5;max-width:60ch}
+.hero .scene{width:min(92vw,660px,62svh);max-width:none;margin:0}.veil{display:none}
+.claim{padding:70px 18px;background:var(--cream);width:100%}.claim h2{font-size:clamp(60px,11vw,150px)}
+.goods .stage{background:var(--cream);gap:60px}.good{display:grid;justify-items:center;gap:20px}.good>svg{width:min(66vw,400px);height:min(48svh,420px)}.good h3{font-size:clamp(46px,7vw,92px)}.good p{font-size:clamp(18px,1.9vw,23px);max-width:44ch}.good .info{display:grid;gap:12px;justify-items:center}
+.mo body:not(.edit) .hero{height:300svh}.mo body:not(.edit) .goods{height:400svh}
+.mo body:not(.edit) .stage{position:sticky;top:0;height:100svh;align-content:center}
+.mo body:not(.edit) .hero{margin-top:-60px}.mo body:not(.edit) .hero .stage{align-content:space-between;padding-top:60px}
+.mo body:not(.edit) .copy{opacity:calc(1 - var(--p,0)*6);transform:translateY(calc(var(--p,0)*-180px)) scale(calc(1 - var(--p,0)*.5))}
+.mo body:not(.edit) .scene{transform:scale(var(--s,1));transform-origin:50% 60%;translate:0 calc(var(--p,0)*-18svh)}
+.mo body:not(.edit) .veil{display:block;position:absolute;inset:0;background:var(--cream);opacity:clamp(0,calc((var(--p,0) - .46)*7),1);pointer-events:none}
+.mo body:not(.edit) .claim{position:absolute;inset:0;display:grid;place-content:center;background:none;pointer-events:none;opacity:clamp(0,calc((var(--p,0) - .58)*7),1);transform:scale(calc(1.5 - min(var(--p,0),.85)*.588))}
+.mo body:not(.edit) .good{position:absolute;inset:0;align-content:center;padding:70px 18px 20px;opacity:var(--o,1)}
+.mo body:not(.edit) .good>svg{transform:scale(var(--z,1)) rotate(var(--r,0deg))}.mo body:not(.edit) .good .info{opacity:var(--t,1);transform:translateY(calc((1 - var(--t,1))*50px))}
+.mo body:not(.edit) .head{clip-path:inset(0 calc((1 - var(--k,1))*16vw) round calc((1 - var(--k,1))*130px))}
+.mo body:not(.edit) .head .txt{transform:scale(calc(.72 + var(--k,1)*.28))}
+.mo body:not(.edit) .head .in>svg{transform:translateY(calc((1 - var(--k,1))*120px)) rotate(calc((1 - var(--k,1))*-18deg))}
+.mo body:not(.edit) .rv{opacity:0;transform:translateY(70px) scale(.9);transition:opacity .7s ease,transform .9s cubic-bezier(.16,1.1,.3,1);transition-delay:calc(var(--d,0)*90ms)}
+.mo body:not(.edit) .rv.in-view{opacity:1;transform:none}.mo body:not(.edit) .rv.in-view.done:hover{transform:translateY(-6px) scale(1.012);transition:transform .35s;transition-delay:0s}
+.mo body:not(.edit) .photo.filled img{transform:scale(var(--i,1));will-change:transform}
+.mo body:not(.edit) .shot .photo{transform:scale(var(--i2,1));transform-origin:50% 0}
+.mo body:not(.edit) .bar i{transform:scaleX(0);transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.16,1,.3,1) .35s}.mo body:not(.edit) .in-view .bar i{transform:none}
+.mo body:not(.edit) .lesson .slot span{opacity:var(--w,1)}
+.mo body:not(.edit) footer svg{animation:bob 4s ease-in-out infinite}
+@media(max-width:480px){#here{visibility:hidden}}
+@media(max-width:600px){.head .txt{text-align:left}.copy{gap:9px}.hero .scene{width:min(92vw,46svh)}.draft{position:sticky}}
+@media print{.mo body .rv{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ---------- Illustration library (reused with <use>) ---------- -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="heart" viewBox="0 0 32 32"><path d="M16 28C4 19 2 13 4 8c3-6 10-5 12 0 2-5 9-6 12 0 2 5 0 11-12 20Z" fill="#e9a3a9" stroke="#80513D" stroke-width="2"/></symbol>
+<symbol id="spark" viewBox="0 0 32 32"><path d="M16 2c1 9 5 13 14 14-9 1-13 5-14 14-1-9-5-13-14-14 9-1 13-5 14-14Z" fill="#FFF5E8" stroke="#80513D" stroke-width="2"/></symbol>
+<symbol id="star" viewBox="0 0 32 32"><path d="m16 3 4 8 9 1-6 7 1 9-8-4-8 4 1-9-6-7 9-1Z" fill="#EAD5B7" stroke="#80513D" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="mascot" viewBox="0 0 200 220"><g stroke="#80513D" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M24 140C2 134-1 112 9 108c10-3 14 10 22 16M176 140c22-6 25-28 15-32-10-3-14 10-22 16" fill="#FFF1DC"/>
+<path d="M18 144C18 84 58 58 100 58s82 26 82 86c0 48-34 64-82 64s-82-16-82-64Z" fill="#FFF1DC"/>
+<path d="M20 160c12 24 42 32 80 32s68-8 80-32c-5 36-36 48-80 48s-75-12-80-48Z" fill="#EAD5B7" stroke="none"/>
+<path d="M58 164c26 12 58 12 84 0l5 38c-28 8-66 8-94 0Z" fill="#F7C9CC"/>
+<path d="M100 196c-12-8-13-15-9-18 4-2 8 0 9 4 1-4 5-6 9-4 4 3 3 10-9 18Z" fill="#fff" stroke-width="2.5"/>
+<path d="M64 56C38 52 38 20 66 21 74-1 126-1 134 21c28-1 28 31 2 35l-2 18c-22-8-46-8-68 0Z" fill="#fff"/>
+<path d="M65 59c22-8 48-8 70 0l-1 15c-22-8-46-8-68 0Z" fill="#F7C9CC"/><path d="M82 32l3 14M118 32l-3 14" fill="none" stroke-width="3"/>
+<path d="M90 136q10 11 20 0" fill="none"/></g>
+<circle cx="72" cy="124" r="7" fill="#4E2F23"/><circle cx="128" cy="124" r="7" fill="#4E2F23"/><circle cx="74.500" cy="121.500" r="2.500" fill="#fff"/><circle cx="130.500" cy="121.500" r="2.500" fill="#fff"/>
+<ellipse cx="54" cy="141" rx="12" ry="7" fill="#F7B5BA"/><ellipse cx="146" cy="141" rx="12" ry="7" fill="#F7B5BA"/></symbol>
+<symbol id="cup" viewBox="0 0 120 150"><clipPath id="cc"><path d="M14 46h92l-9 88q-1 11-12 11H35q-11 0-12-11Z"/></clipPath>
+<g clip-path="url(#cc)"><path d="M0 40h120v110H0Z" fill="#FFF8EE"/><path d="M0 72q30-7 60 0t60 0v18q-30 7-60 0t-60 0Z" fill="#CFA173"/><path d="M0 116q30-6 60 0t60 0v34H0Z" fill="#CFA173"/><g fill="#A87650"><circle cx="35" cy="80" r="3"/><circle cx="57" cy="84" r="3"/><circle cx="82" cy="79" r="3"/><circle cx="42" cy="129" r="3"/><circle cx="66" cy="134" r="3"/><circle cx="82" cy="126" r="3"/></g><path d="M84 40h40v110H76Z" fill="#80513d" opacity=".12"/><path d="M26 54l5 74" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>
+<path d="M16 46C18 20 40 14 60 14s42 6 44 32Z" fill="#DDB183" stroke="#80513D" stroke-width="3.500"/><g fill="#A87650"><circle cx="38" cy="34" r="3.500"/><circle cx="56" cy="26" r="3.500"/><circle cx="74" cy="36" r="3.500"/><circle cx="88" cy="32" r="3"/><circle cx="55" cy="39" r="3"/></g>
+<path d="M14 46h92l-9 88q-1 11-12 11H35q-11 0-12-11Z" fill="none" stroke="#80513D" stroke-width="3.500" stroke-linejoin="round"/><rect x="8" y="41" width="104" height="11" rx="5.500" fill="#fff" stroke="#80513D" stroke-width="3.500"/></symbol>
+<symbol id="bun" viewBox="0 0 120 92"><path d="M8 58C8 24 34 8 60 8s52 16 52 50c0 20-18 26-52 26S8 78 8 58Z" fill="#FFF1DC" stroke="#80513D" stroke-width="4"/><path d="M12 66c14 10 30 12 48 12s36-2 48-12c-4 12-20 16-48 16S16 78 12 66Z" fill="#EAD5B7"/><path d="M30 36q8-12 22-15" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="bowl" viewBox="0 0 250 170"><g stroke="#80513D" stroke-width="4" stroke-linejoin="round"><ellipse cx="125" cy="84" rx="112" ry="26" fill="#FBE3A6"/>
+<path d="M36 78c0-32 22-46 44-46s44 14 44 46c-16 14-72 14-88 0Z" fill="#EDC083"/><path d="M126 78c0-32 22-46 44-46s44 14 44 46c-16 14-72 14-88 0Z" fill="#EDC083"/><path d="M76 82c0-36 24-54 49-54s49 18 49 54c-20 16-78 16-98 0Z" fill="#F4CF98"/>
+<path d="M82 58c8-22 24-30 43-30s36 8 43 30c-3 10-10 8-13 0-4 4-7 20-14 20s-6-15-14-16c-8 0-7 10-14 10s-7-12-14-13c-6 6-13 8-17-1Z" fill="#FFF0C4"/>
+<path d="M13 86c22 24 202 24 224 0-2 46-38 76-112 76S15 132 13 86Z" fill="#F7C9CC"/></g><path d="M203 104c-10 28-34 46-74 52 58 0 96-22 104-60-8 5-18 7-30 8Z" fill="#e9a3a9" opacity=".7"/><path d="M125 146c-18-11-19-21-13-25 6-3 11 0 13 5 2-5 7-8 13-5 6 4 5 14-13 25Z" fill="#fff"/></symbol>
+</defs></svg>
+
+<aside class="side"><a class="logo" href="#home"><i><svg><use href="#mascot"/></svg></i>Michetou</a><span id="here"></span>
+<button id="toggle" class="btn" aria-expanded="false" aria-controls="menu">Menu</button><nav id="menu" aria-label="Report pages"></nav></aside>
+
+<main><div class="draft" id="draft"><span id="state" role="status"></span><button class="btn" id="mode">Preview</button></div>
+
+<section class="page show" id="p-home">
+<div class="hero"><div class="stage"><div class="awn"></div><div class="copy"><h1>Individual Achievement Report</h1><p class="sub">My Entrepreneurship Journey with Michetou</p>
+<p>Welcome to my report on Michetou, a small dessert business selling mini cheesekut and mantou buttermilk. These pages show what I did, what the numbers say and what I learned along the way.</p>
+<a class="btn on" href="#learning">Read my KSA reflection</a></div>
+<svg class="scene" viewBox="0 0 640 440" role="img" aria-label="The Michetou bun mascot behind a bakery counter with mini cheesekut cups and a bowl of mantou buttermilk">
+<path d="M110 440V210C110 90 200 26 320 26s210 64 210 184v230Z" fill="#FFF5E8" stroke="#80513D" stroke-width="5"/>
+<path d="M128 440V212C128 102 212 44 320 44s192 58 192 168v228Z" fill="#F5D2BD"/><circle cx="420" cy="130" r="46" fill="#FFF5E8"/><path d="M128 330c60-50 120-40 180-10s130 20 204-20v140H128Z" fill="#EAD5B7"/>
+<path d="M320 44v396M128 232h384" stroke="#FFF5E8" stroke-width="10"/>
+<path d="M124 190h136M380 190h136" stroke="#80513D" stroke-width="9" stroke-linecap="round"/><use href="#bun" x="134" y="134" width="70" height="54"/><use href="#bun" x="192" y="134" width="70" height="54"/><use href="#cup" x="396" y="120" width="54" height="67"/><use href="#cup" x="452" y="120" width="54" height="67"/>
+<g class="float"><use href="#mascot" x="192" y="150" width="256" height="282"/></g>
+<ellipse cx="116" cy="432" rx="118" ry="14" fill="#80513d" opacity=".25"/><use href="#cup" x="-4" y="296" width="110" height="138"/><use href="#cup" x="122" y="296" width="110" height="138"/><use href="#cup" x="56" y="284" width="122" height="154"/>
+<use href="#bowl" x="396" y="270" width="248" height="169"/>
+<use href="#heart" x="40" y="170" width="38" height="38"/><use href="#spark" x="66" y="96" width="34" height="34"/><use href="#star" x="562" y="160" width="38" height="38"/><use href="#spark" x="546" y="80" width="28" height="28"/><use href="#heart" x="584" y="228" width="26" height="26"/>
+</svg>
+<div class="veil"></div><div class="claim"><h2>Small Treats, Happy Hearts.</h2></div></div></div>
+<div class="goods"><div class="stage" id="products"></div></div>
+<div class="band"><div class="in"><h2>Inside this report</h2><div class="doors" id="doors"></div></div></div>
+</section>
+<div id="pages"></div>
+<div class="band" id="pagerBand" style="padding-bottom:28px"><div class="in"><div class="pager" id="pager"></div></div></div>
+<footer class="band"><div class="in"><svg><use href="#mascot"/></svg><div><h3>Michetou</h3><p>Small Treats, Happy Hearts.</p><p>Mini cheesekut and mantou buttermilk. Individual Achievement Report for a university entrepreneurship project.</p></div></div></footer>
+</main>
+
+<script>
+{
+/* =====================================================================
+   ANSWERS. The owner fills these in on the page itself (saved in the
+   artifact's database). Text placed here is the built in fallback.
+   Empty items stay hidden from readers.
+   ===================================================================== */
+const INFO = {
+  "name": "Florynn Jaynice Jacob",
+  "studentId": "BI25110350",
+  "programme": "Faculty of Computing and Informatics, Universiti Malaysia Sabah",
+  "course": "UW00302 Asas Pembudayaan Keusahawanan, Semester 1, 2026/2027",
+  "lecturer": "Dr Thara Atikah binti Zainal",
+  "group": "Group 15, Michetou",
+  "role": "Publicity",
+  "intro": "My name is Florynn Jaynice Jacob, a student at the Faculty of Computing and Informatics, Universiti Malaysia Sabah. In the Michetou project, I worked in publicity.",
+  "roleDetail": "I was in charge of publicity. My job was to help more people get to know our business.",
+  "contribution": "I produced a promotional poster and five videos for Michetou, including a product introduction video. I also helped to set up and promote our booth at the APK carnival.",
+  "responsibilities": "I was responsible for publicity. This included making posters, creating content for social media and promoting our products so that more people would know about our business.\n\nMy official duties in our group's BMC report:\n1. Analyse market trends and prices to improve our promotion strategy.\n2. Plan and carry out special promotions and product launch campaigns.\n3. Build brand awareness through campus publicity and community networks.\n4. Manage physical displays such as the expo booth.",
+  "job-1": "I promoted Michetou on social media so that more people would know about our business.",
+  "job-2": "I made posters and videos for our social media.",
+  "job-3": "I introduced and promoted our products through a poster and videos.",
+  "done-1": "Product introduction video",
+  "done-result-1": "It introduced our products to people on social media.",
+  "done-2": "Product promotion poster",
+  "done-result-2": "It helped to promote our products and gave our social media more exposure.",
+  "done-3": "Promotional video to attract customers, made with Canva and CapCut",
+  "done-result-3": "The video took me about 1 to 2 hours. Our social media received more exposure, and our accounts now have 484 followers on Instagram, 127 on TikTok and 14 on Facebook.",
+  "saleMine": "As a publicity member, I supported sales by promoting our products on social media. Our group's financial report shows projected sales of RM1,789.50: 170 sets of Mini Mantou, 41 boxes of Mini Cheesekut and 95 single pieces. Shared equally among eight members, this is about RM223.69 each. It is a projected group share, not sales that I made alone. I recorded this projected share in Go-eCommerce, where it is rounded to RM223.70. The actual figures are still waiting for confirmation from our group's finance record.",
+  "totalSales": "",
+  "customers": "",
+  "unitsSold": "",
+  "step-5": "I created content for our social media. I looked for content ideas and discussed them with my group members before making the poster and videos.",
+  "story-1": "I joined this project to gain experience in business and to learn how to promote a product.",
+  "story-2": "I wanted to learn about business through real experience, especially how promotion works.",
+  "story-3": "I stayed motivated when I saw the results of our group's work and felt the support of my group members.",
+  "story-4": "One problem I faced was finding ideas for interesting content. I looked for new ideas and discussed them with my group members so that our content would be more interesting.",
+  "peer-1": "Each member had their own task, such as managing the products, finance, sales and promotion.",
+  "peer-4": "As a publicity member, I was responsible for the promotion side. Other members took care of the products, finance and sales.",
+  "peer-5": "My group members supported one another, and this kept me motivated. Discussing ideas together also helped me improve our content.",
+  "peer-6": "We need to improve communication between members and our time management, so that the work can be more organised.",
+  "learn-marketing-strategies": "I learned that promotion is very important for attracting customers' attention.",
+  "learn-customer-behaviour": "I remember customers asking about the price and details of our products. From this, I realised that customers want to know more before they buy. We need to understand what they want and create content that suits their interests.",
+  "learn-digital-marketing": "My editing and design skills have improved. I am now better at making posters and promotional videos for social media. The product promotion video was one of the harder posts because I had to plan the idea, the sequence and the editing.",
+  "learn-communication": "My communication skills have improved. I discussed content ideas with my group members during this project.",
+  "learn-problem-solving": "When I had difficulty finding content ideas, I searched for new ideas and asked for input from my group members.",
+  "learn-creativity": "I tried new ideas so that our content would be more interesting.",
+  "learn-responsibility": "I became more responsible in completing my publicity work.",
+  "learn-confidence": "I became more confident in my own work.",
+  "learn-patience": "I needed a lot of patience when our content did not get the response I had hoped for. I learned not to give up easily and to keep trying to make more interesting content.",
+  "learn-time-management": "I learned to manage my time so that my tasks could be completed within the given period.",
+  "learn-perseverance": "When a post did not do well, I kept trying and worked on making the next content more interesting.",
+  "learn-canva-and-presentation-design": "I used Canva and CapCut to make our product promotion video. I had to think about the idea, the order of the clips and the editing, and it took me about 1 to 2 hours.",
+  "saleTalk": "Customers asked about the price and product information. This showed me that they want to know more before making a purchase.",
+  "learn-understanding-entrepreneurship": "I learned that a business involves much more than selling. Planning, promotion, communication and teamwork all matter, and each member has a part in making them work.",
+  "learn-teamwork": "I learned that a business depends on cooperation. I discussed content ideas with my group members, and their support helped me to continue.",
+  "biggest": "Before Michetou, I thought business was only about selling products and making a profit. Now I understand that it also needs planning, promotion, communication and teamwork.",
+  "analysis": "In my opinion, Instagram was the most effective platform for Michetou because it has the most followers, with 484. It also makes it easy for us to share pictures, videos and product information with customers.",
+  "done-4": "Supported the Michetou booth at the APK carnival",
+  "done-date-4": "8 December 2026",
+  "done-result-4": "I helped to decorate the booth, pack the food and arrange the products. I also promoted our products and called people over to our booth.",
+  "job-5": "At our booth, I promoted our products and invited people to come over.",
+  "step-4": "Before we started selling, I looked into ways to attract customers.",
+  "step-3": "I helped to pack the food for our booth.",
+  "learn-sales-and-customer-service": "At the booth, I practised promoting our products face to face by calling people over and introducing what we sold.",
+  "done-5": "Thank you video for our customers",
+  "done-6": "Promotional video showing our product poster, with the text “where on this earth”",
+  "done-7": "Product video posted with the caption “Credits to our lovely customer”"
+};
+const PHOTOS = {
+  'go-1':'goecommerce.jpg','F-1':'transactions.jpg','A-1':'cheesekut.jpg','A-2':'mantou.jpg','A-3':'combo.jpg','done-photo-1':'intro-video.jpg','done-photo-2':'poster.jpg','done-photo-5':'thankyou-video.jpg','done-photo-6':'house-video.jpg','done-photo-7':'customer-video.jpg','done-photo-3':'promo-video.jpg','D-4':'promo-video.jpg','D-6':'intro-video.jpg','D-5':'thankyou-video.jpg','D-3':'poster.jpg','D-1':'story.jpg','D-2':'team.jpg',
+  'done-photo-4':'booth.jpg','B-1':'booth.jpg','C-1':'instagram.jpg','C-2':'tiktok.jpg','C-3':'facebook.jpg','E-1':'feedback1.jpg','E-2':'feedback2.jpg'
+};
+
+/* ---------- Reusable components ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const blank=(key,ask,small)=>`<span class="slot" data-k="${key}" data-a="${esc(ask)}"${small?' data-s="1"':''}></span>`;
+const mine=(label,key,ask)=>`<div class="w"><span class="lab">${label}</span>${blank(key,ask)}</div>`;
+const wait=t=>`<p class="wait">${t}</p>`;
+/* The answers that matter most. The rest are optional extras. */
+const KEYS=['name','studentId','programme','course','group','role','responsibilities','done-1','done-2','done-3','saleMine','totalSales','unitsSold','analysis','step-4','step-5','step-7','story-1','story-2','story-3','story-4','peer-1','peer-5','peer-6','learn-understanding-entrepreneurship','learn-customer-behaviour','learn-digital-marketing','learn-communication','learn-problem-solving','learn-creativity','learn-responsibility','learn-time-management','biggest'];
+const guide=t=>`<div class="guide"><b>Idea to think about, not shown to readers</b>${t}</div>`;
+const icon=n=>`<svg aria-hidden="true"><use href="#${n}"/></svg>`;
+const photo=(key,cap,ic='cup')=>`<figure class="photo empty" data-p="${key}" data-i="${ic}"><div class="pic"></div><figcaption>${cap}</figcaption><div class="tools"><button class="btn" data-del="${key}">Remove photo</button></div></figure>`;
+const head=(t,p,w)=>`<header class="band head"><div class="in"><div class="txt"><h1>${t}</h1><p>${p}</p>${w?`<div class="guide"><b>Marks for this section: ${w}</b></div>`:''}</div>${icon('mascot')}</div></header>`;
+const band=(html,c='')=>`<div class="band ${c}"><div class="in">${html}</div></div>`;
+const $=id=>document.getElementById(id);
+
+/* ---------- Content ---------- */
+const PRODUCTS=[['cup','Mini cheesekut','A creamy cheese dessert with biscuit layers, resold from a local supplier. RM1.50 each or RM7 for five.'],['bowl','Mini mantou chicken buttermilk','Small mantou buns with chicken in creamy buttermilk sauce, made by our group. RM8 per set.']];
+const prods=PRODUCTS.map(([i,t,d])=>`<div class="prod">${icon(i)}<div><h3>${t}</h3><p>${d}</p></div></div>`).join('');
+
+const JOBS=[
+['Social media marketing','Keeping Michetou visible where customers already spend time. The brand published 36 posts across Instagram, TikTok and Facebook, and each platform needed its own style and pace.','Which accounts did you manage, and what did you decide?'],
+['Content creation','Turning a small dessert into something people stop to watch. Michetou used Reels, Stories, short videos and promotional posters to show the products.','Which videos, posters or captions did you make yourself?'],
+['Product promotion','Giving people a clear reason to try mini cheesekut and mantou buttermilk, with the product, the offer and the way to order all easy to understand.','Which promotion did you run, and where?'],
+['Customer communication','Answering questions, confirming orders and passing feedback to the group so the next batch and the next post can be better.','How did you talk to customers, and what did they ask most?'],
+['Sales activities','Moving a customer from interest to purchase: introducing the product, taking the order, handling payment and saying thank you.','Which sales did you handle, on which dates?'],
+['Business planning','Agreeing on the product, the target customer, costs, prices and tasks before anything is sold, then adjusting the plan as results come in.','Which part of the plan did you prepare?']];
+
+const NA=v=>/^(Pending|N\/A)$/.test(v)?`<em>${v}</em>`:v;
+const PLAT=['Instagram','TikTok','Facebook','WhatsApp'];
+const DATA=[['Total posts','18','12','6','0'],['Total views','1,942','<mark>7,889</mark>*','N/A','N/A'],['Total engagement','103','432','0 to 54 likes','0'],['Engagement rate','<mark>11.29%</mark>','5.47%','About 0.5%','N/A'],['Average posts per week','4.2','2.8','1.4','0'],['Average views per post','107.9','657.4','N/A','N/A'],['Followers','<mark>484</mark>','127','14','N/A'],['Content types','Reels, Stories and promotional posters','Short videos, product promotions and customer related content','Promotional posters and announcements','No content published']];
+const CHARTS=[['Total views',[1942,7889,null,null]],['Average views per post',[107.9,657.4,null,null]],['Followers',[484,127,14,null]],['Total posts',[18,12,6,0]]];
+const chart=([t,v])=>{const m=Math.max(...v);return `<div class="card"><h3>${t}</h3><div>${v.map((x,i)=>`<div class="bar${x===m?' top':''}"><span>${PLAT[i]}</span><div>${x===null?'<b>N/A</b>':`<i style="width:calc((100% - 62px)*${x/m})${x?'':';border:0'}"></i><b>${x.toLocaleString('en')}</b>`}</div></div>`).join('')}</div></div>`};
+
+const STEPS=[
+['Business planning','Choosing the business idea, the target customer, the costs and the selling price, and putting them into one plan the group could follow.'],
+['Product development','Settling on mini cheesekut and mantou buttermilk, then testing taste, texture and portion size.'],
+['Packaging preparation','Selecting packaging that keeps the desserts neat and safe to carry, and that carries the Michetou look.'],
+['Marketing strategy','Deciding what each platform is for, who it should reach and how often to post.'],
+['Social media content preparation','Planning, filming, designing and scheduling Reels, Stories, short videos and posters.'],
+['Website development','Organising the report into pages, collecting evidence and presenting it in the Michetou style.'],
+['Group coordination','Dividing tasks, setting deadlines and checking progress so that every part is ready on time.']];
+
+const STORY=[
+['Why I joined','Start with the moment you decided. Was it a course requirement, a friend, or an idea you already had? What did you expect it to be like?'],
+['My interest in business','What first made you curious about business? A family stall, something you sold before, or a brand you admire?'],
+['What kept me going','Describe one moment that made the work feel worth it, such as a first order, a kind comment or a video that did well.'],
+['Challenges and how I overcame them','Choose one real difficulty. Say what happened, what you tried, what finally worked and what you would do sooner next time.']];
+
+const PEER=[
+['Teamwork','How the group shared the work and supported each other when tasks became heavy.','Describe one task the group finished together and who did what.'],
+['Communication','How clearly information was shared, and how quickly questions were answered.','Which channel did the group use, and when did it work well or badly?'],
+['Cooperation','How willing members were to compromise, step in and accept decisions.','Give one example of someone helping outside their own task.'],
+['Individual contributions','What each member brought to Michetou, described fairly and specifically.','List each member and their main contribution.'],
+['Group strengths','What this group did better than one person could do alone.','Name two strengths and the evidence for each.'],
+['Areas for improvement','What the group would change, written as a next step and not as blame.','Name one weakness and one action that would fix it.']];
+
+const LEARN={
+Knowledge:[
+['Understanding entrepreneurship','Entrepreneurship is more than having a product. It means finding a need, accepting some risk and joining many small jobs into one working business. Even a mini dessert needs planning, making, packaging, promoting, selling and recording before it can be called a business.','Michetou brought product, packaging, content, sales and reporting together in one project.','What did you believe about entrepreneurship before this project, and what changed your mind?'],
+['Business model planning','A business model explains who the customer is, what value they receive, how the product reaches them and whether the price covers the cost. The parts depend on each other: a change in portion size or packaging affects cost, and cost affects price.','The slogan “Small Treats, Happy Hearts” states the value simply: a small, cheerful treat.','Which decision in the plan was hardest, such as price, portion or target customer?'],
+['Marketing strategies','Reach and response are different goals. One platform can introduce a brand to many people while another builds a following, so a strategy should give each platform a job and not repeat the same post everywhere.','TikTok averaged 657.4 displayed views per post against 107.9 on Instagram, yet Instagram has 484 followers against 127 on TikTok.','Which post did you plan with a clear goal, and did it reach that goal?'],
+['Customer behaviour','Attention does not automatically become action. People may watch without following, follow without commenting, and like a product without ordering. Each step needs its own reason to continue, such as a clear price or an easy way to order.','TikTok recorded 7,889 displayed views with 127 followers, which suggests that many viewers watched without following.','What did a real customer say or do that surprised you?'],
+['E-commerce','Selling online depends on content, communication and measurement working together. Numbers are useful only when their source is clear, so an honest “Pending” is worth more than a guess.','Facebook views and TikTok engagement were unavailable, so they are reported as N/A and Pending. WhatsApp had no published content, which shows a channel still to be used.','What did you learn when you collected the analytics yourself?']],
+Skills:[
+['Communication','Good communication is choosing words the listener can act on. A customer needs a short, friendly and exact answer, while a teammate needs the task, the deadline and the reason.','','Describe a conversation that went wrong or right, and what you changed afterwards.'],
+['Digital marketing','The skill is a cycle: plan a post, publish it, read the result and improve the next one. Comparing averages per post is fairer than comparing totals, because each platform had a different number of posts.','18 Instagram posts, 12 TikTok posts and 6 Facebook posts were compared side by side.','Which result made you change your next post?'],
+['Canva and presentation design','Design is a way of guiding the eye. A clear title, one main image, a limited palette and enough space help a poster to be understood in seconds.','The Michetou palette of pink, cream, beige, peach and brown is used on every page of this report.','Which design did you revise most, and what improved?'],
+['Website development','Building a website means organising ideas before decorating them. Pages, headings and navigation help a reader find evidence quickly, and the layout must also work on a phone.','This report is arranged into ten linked pages with one shared style.','Which part of the website did you build or edit, and what was difficult?'],
+['Teamwork','Teamwork is making your part easy for others to continue. It depends on clear roles, finished work and speaking up early when something is late.','','Describe a time the group depended on you, or you depended on them.'],
+['Problem-solving','A problem becomes easier when it is broken down: what happened, why it happened, what can be tried now and how to prevent it next time.','Missing analytics were handled by separating confirmed figures from pending ones.','Choose one problem you solved and explain each step.'],
+['Sales and customer service','Selling a dessert is also selling trust. Honest descriptions, quick replies and a polite response to complaints decide whether a customer returns.','','What did you say that helped a customer decide to buy?']],
+Attitude:[
+['Responsibility','Responsibility means finishing what was promised, even when nobody is checking, and admitting a mistake early enough to fix it.','','Which duty was fully yours, and what would have happened if you missed it?'],
+['Confidence','Confidence grows from preparation and repetition. It is not the absence of nerves but the decision to speak or post anyway.','','When did you feel nervous, and what did you do?'],
+['Patience','Results in a small business arrive slowly. Followers, replies and sales need steady effort before a pattern appears.','','What took longer than you expected?'],
+['Adaptability','Plans are a starting point. When something changes, the useful question is what can still be done with the time and materials left.','','Which plan had to change, and how did you respond?'],
+['Creativity','Creativity works best with limits. Two products and one palette can still become many different posts by changing the story, angle or format.','','Which idea was yours, and where did it come from?'],
+['Time management','Fresh food, content and coursework all have deadlines. Working backwards from the due date shows what must start first.','','How did you balance Michetou with your other subjects?'],
+['Perseverance','Perseverance is continuing after a quiet post or a slow day, while still being willing to change the method.','','When did you want to give up, and why did you continue?']]};
+const slug=t=>t.toLowerCase().replace(/[^a-z]+/g,'-');
+const proof=e=>e?`<div><span class="lab">Evidence from Michetou</span><p>${e}</p></div>`:'';
+const learnCard=([t,d,e,q])=>`<div class="card ans"><h3>${t}</h3>${blank('learn-'+slug(t),q)}${guide(d+' '+e)}</div>`;
+
+const APP=[
+['A','Product pictures','cup',['Mini cheesekut, from our Instagram video','Mantou buttermilk, close up','Both products together, image made with AI']],
+['B','Business activities','mascot',['Our booth at the APK carnival','Packaging the orders','The group at work']],
+['C','Social media screenshots','spark',['Instagram profile, earlier screenshot with 374 followers','TikTok profile, earlier screenshot with 76 followers','Facebook page']],
+['D','Promotional materials','star',['Instagram story on 2 December 2026, showing our product menu poster','Team introduction posts on our Instagram page','Product menu poster on our Instagram story, 22 November 2026','Promotional video on our Instagram page','Thank you video for our customers on Instagram','Four moments from our product introduction video on Instagram']],
+['E','Customer reviews','heart',['Customer feedback on Mini Cheesekut, part 1','Customer feedback on Mini Cheesekut, part 2','Customer photo, with permission']],
+['F','Sales evidence','bowl',['Go-eCommerce transaction list, entered from our projected figures','Payment record, private details hidden','Selling activity photo']],
+['G','Website screenshots','bun',['Homepage','Sales report page','Knowledge, skills and attitude page']]];
+
+/* ---------- Pages ---------- */
+const PAGES=[
+['home','Home','Start here'],
+['about','About me','Who I am and my role',()=>head('About me','The person behind this report, and my place in the Michetou team.')
++band(`<div class="profile need">${photo('profile','My photograph','mascot')}<div style="display:grid;gap:18px"><h2>Nice to meet you</h2><dl>${[['Name','name','Full name'],['Student ID','studentId','Student ID'],['Programme','programme','Programme and university'],['Course','course','Course code and name'],['Lecturer','lecturer','Lecturer name'],['Group','group','Group name or number'],['Role','role','Role in Michetou']].map(([l,k,a])=>`<div><dt>${l}</dt><dd>${blank(k,a,1)}</dd></div>`).join('')}</dl>${wait('Profile details to be added.')}</div></div>`,'pinkb')
++band(`<div class="two need">${wait('My introduction and role will be added here.')}<div class="card only"><h3>Personal introduction</h3>${blank('intro','Three or four sentences: where you are from, what you study and what you enjoy.')}</div><div class="card only"><h3>My role in the business</h3>${blank('roleDetail','What position did you hold, and what were you trusted to decide?')}</div><div class="card only"><h3>My contribution to the group</h3>${blank('contribution','What exists because of you? Name the work and its result.')}</div></div>`)],
+['jobs','Job scope','Six areas of work',()=>head('Job scope','The work I was given in Michetou, and what each job involved.','10%')
++band(`<div class="card only"><h2>My responsibilities</h2>${blank('responsibilities','List your regular duties, for example posting, designing, preparing or selling.')}</div><div class="grid need">${wait('My job scope will be added here.')}${JOBS.map(([t,d,q],i)=>`<article class="card ans">${photo('job-photo-'+(i+1),'Evidence: '+t.toLowerCase(),['spark','star','cup','heart','bowl','bun'][i])}<h2 style="font-size:36px">${t}</h2><p>${d}</p>${mine('My part','job-'+(i+1),q)}</article>`).join('')}</div>`)],
+['completed','Job completed','Tasks I finished',()=>head('Job completed','The tasks I finished for Michetou, with the result and evidence for each one.')
++band(`<div class="grid need">${wait('My completed tasks will be added here.')}${[1,2,3,4,5,6,7].map(i=>`<article class="card ans">${photo('done-photo-'+i,'Evidence for this task',['spark','star','cup','heart','bowl','bun'][i%6])}${mine('Task completed','done-'+i,'What did you finish? For example: edited 3 TikTok videos.')}${mine('Date','done-date-'+i,'When?')}${mine('Result','done-result-'+i,'What happened because of it?')}</article>`).join('')}</div>`)],
+['ecommerce','Social media results','Posts, views and followers',()=>head('TikTok drew the most views, Instagram the most followers','Social media results: how Michetou performed on Instagram, TikTok, Facebook and WhatsApp.')
++band(`<div class="tri">${[['7,889','Highest displayed views','TikTok, added up from 12 videos*'],['11.29%','Highest reported engagement rate','Instagram, with 103 total engagements'],['484','Largest follower base','Instagram, ahead of TikTok at 127']].map(([n,t,d])=>`<div class="card"><span class="big">${n}</span><div><b>${t}</b><p>${d}</p></div></div>`).join('')}</div>`,'pinkb')
++band(`<h2>Platform comparison</h2><div class="scroll" tabindex="0" role="region" aria-label="Platform comparison table"><table class="wide"><thead><tr><th>Criteria</th>${PLAT.map(p=>`<th>${p}</th>`).join('')}</tr></thead><tbody>${DATA.map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c=>`<td>${NA(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+<p><b>* About the TikTok figure:</b> 7,889 is the sum of 12 displayed video views. It is not confirmed as a 30 day analytics total.</p><p><b>Source:</b> social media comparison on the Michetou group website. <b>N/A</b> means the figure is not available or does not apply.</p>${mine('How the 11.29% was calculated','rateMethod','Write the formula or the Instagram Insights screen this rate came from.')}`)
++band(`<h2>Performance at a glance</h2><div class="two">${CHARTS.map(chart).join('')}</div><p>Pink marks the highest platform in each chart. Engagement rate is not charted because the platforms may not calculate it in the same way.</p>`,'white')
++band(`<div class="card need"><h2>What the results mean to me</h2>${blank('analysis','In your own words: which platform worked best for Michetou, and why do you think so?')}${wait('My reading of these results will be added here.')}${guide('TikTok averaged about six times the views of an Instagram post, but Instagram has almost four times the followers. WhatsApp had no published content. What does that tell you?')}</div>`,'peachb')],
+['sales','Go-ecommerce sales report','My sales record',()=>head('Go-ecommerce sales report','My own sales for Michetou, with a screen capture of the report.','10% for the report and 10% for personal sales')
++band(`<h2>Screen capture of my sales report</h2><div class="shot need">${wait('The Go-ecommerce screen capture will be added here.')}${photo('go-1',"Go-eCommerce summary for Michetou, 2026. The sales entries of RM223.70 follow our group's projected sales, shared equally among eight members. They are not confirmed individual sales. Expenses are not complete: only my RM5.00 share of the booth fee is recorded.",'bowl')}</div>`)
++band(`<h2>Personal sales achievement</h2><div class="two"><div class="receipt"><h2>Sales summary</h2><div>Total sales (RM)${blank('totalSales','Amount to add',1)}</div><div>Number of customers${blank('customers','Number to add',1)}</div><div>Products sold${blank('unitsSold','Number to add',1)}</div><p class="wait" style="padding-top:12px">Pending figures will be entered from the sales record in Appendix F.</p></div><div style="display:grid;gap:22px"><h2>Products promoted</h2>${prods}</div></div>`,'pinkb')
++band(`<div class="two need">${wait('My sales reflection will be added here.')}${[['My individual sales contribution','saleMine','How did you sell: in person, by message or through a post? Which days?'],['Customer interactions','saleTalk','Who were your customers, and what did they usually ask before buying?'],['Sales results','saleResult','Which product sold better, and what does your record show?'],['Challenges in selling','saleHard','What made selling difficult, and how did you respond?']].map(([t,k,q])=>`<div class="card only"><h3>${t}</h3>${blank(k,q)}</div>`).join('')}</div>`)],
+['preparation','Assignment preparation','From plan to report',()=>head('Assignment preparation','How I prepared for this project, stage by stage.','10%')
++band(`<div class="need">${wait('My preparation notes will be added here.')}<ol class="line">${STEPS.map(([t,d],i)=>`<li class="ans">${icon('bun')}<div class="card"><div><h3>${t}</h3><p>${d}</p></div><div>${mine('Date and status','step-date-'+(i+1),'Dates, and done or in progress')}<div style="height:10px"></div>${mine('What I did','step-'+(i+1),'Your own task in this stage')}</div></div></li>`).join('')}</ol></div>`)],
+['motivation','Motivation','My personal story',()=>head('Motivation','Why I started, what kept me going and what the difficult days taught me.','10%')
++band(STORY.map(([t,q],i)=>`<div class="story"><div class="note need"><h2>${t}</h2>${blank('story-'+(i+1),q)}${wait('This part of my story is still being written.')}</div>${photo('story-photo-'+(i+1),'A photo that belongs to this part of the story',['heart','star','cup','spark'][i])}</div>`).join(''),'peachb')],
+['peers','Peer review','Working as a group',()=>head('Peer review','A fair look at how the group worked, what each person gave and what we could do better.','5%')
++band(`<div class="tri need">${wait('My peer review will be added here.')}${PEER.map(([t,d,q],i)=>`<div class="card ans"><svg width="38" height="38" aria-hidden="true"><use href="#${['heart','spark','star'][i%3]}"/></svg><h3>${t}</h3><p>${d}</p>${mine('My reflection','peer-'+(i+1),q)}</div>`).join('')}</div>`)],
+['learning','Knowledge, skills, attitude','My KSA reflection',()=>head('Knowledge, skills and attitude','What I now understand, what I can now do and how I now work.','45%, the biggest section')
++band(`<div class="jump"><button class="btn" data-to="Knowledge">Knowledge</button><button class="btn" data-to="Skills">Skills</button><button class="btn" data-to="Attitude">Attitude</button></div><div class="card need lesson"><h2>My biggest lesson</h2>${blank('biggest','Finish the sentence: before Michetou I thought..., and now I...')}${wait('My biggest lesson will be added here.')}</div>`)
++['Knowledge','Skills','Attitude'].map((k,i)=>band(`<h2 id="${k}">${['Knowledge','Skills','Attitude and experience'][i]}</h2><div class="two need">${wait('My reflection will be added here.')}${LEARN[k].map(learnCard).join('')}</div>`,['pinkb','white','peachb'][i])).join('')
++band(`<div class="card only"><h2>What I would do next time</h2>${blank('next','Name one or two things you would do differently, and why.')}</div>`)],
+['appendices','Appendices','Evidence gallery',()=>head('Appendices','Photographs, screenshots and records that support this report.')
++band(`<div class="jump" id="filters"><button class="btn" data-f="" aria-pressed="true">All evidence</button>${APP.map(([l,t])=>`<button class="btn" data-f="${l}" aria-pressed="false">${t}</button>`).join('')}</div>${APP.map(([l,t,ic,c])=>`<section data-app="${l}" style="display:grid;gap:22px;padding-top:10px"><h2>Appendix ${l}: ${t}</h2><div class="tri need">${wait('Evidence to be added.')}${c.map((x,i)=>photo(l+'-'+(i+1),x,ic)).join('')}</div></section>`).join('')}`)]];
+
+/* Sections follow the order of the marking rubric. */
+const ORDER=['home','about','jobs','completed','sales','ecommerce','preparation','motivation','peers','learning','appendices'],REQUIRED=ORDER;
+PAGES.sort((a,b)=>ORDER.indexOf(a[0])-ORDER.indexOf(b[0]));
+/* ---------- Render ---------- */
+$('products').innerHTML=PRODUCTS.map(([i,t,d])=>`<div class="good">${icon(i)}<div class="info"><h3>${t}</h3><p>${d}</p></div></div>`).join('');
+$('doors').innerHTML=PAGES.slice(1).map(([id,t,d])=>`<a href="#${id}"><b>${t}</b><span>${d}</span></a>`).join('');
+$('menu').innerHTML=PAGES.map(([id,t])=>`<a href="#${id}">${icon('heart')}${t}</a>`).join('');
+$('pages').innerHTML=PAGES.slice(1).map(([id,,,f])=>`<section class="page" id="p-${id}">${f()}</section>`).join('');
+
+/* ---------- Answers and photos ---------- */
+const text={...INFO},pics={};for(const k in PHOTOS)pics[k]=PHOTOS[k];
+const slots=[...document.querySelectorAll('.slot')],figs=[...document.querySelectorAll('.photo')];
+const dirty=new Set(),busy={},timer={};let db=null,assets=null,edit=false,ready=false,note='',live=false;
+const mark=el=>{const f=!!(text[el.dataset.k]||'').trim();el.classList.toggle('filled',f);el.classList.toggle('empty',!f)};
+const paint=el=>{const k=el.dataset.k,v=text[k]||'';let f=el.querySelector('textarea,input');
+ if(edit){if(!f){el.textContent='';if(KEYS.includes(k)){const b=document.createElement('span');b.className='key';b.textContent='Key answer';el.append(b)}
+   f=document.createElement(el.dataset.s?'input':'textarea');f.id='f-'+k;f.placeholder=el.dataset.a;f.setAttribute('aria-label',el.dataset.a);f.value=v;el.append(f)}
+  else if(!dirty.has(k)&&f!==document.activeElement&&f.value!==v)f.value=v}
+ else{if(k==='biggest'&&v){el.replaceChildren(...v.split(' ').flatMap(w=>{const x=document.createElement('span');x.textContent=w;return[x,' ']}))}else el.textContent=v;if(!v.trim()){const p=document.createElement('span');p.className='pend';p.textContent='Pending';el.replaceChildren(p)}}
+ mark(el)};
+const paintPic=el=>{const k=el.dataset.p,u=pics[k],box=el.querySelector('.pic');el.classList.toggle('filled',!!u);el.classList.toggle('empty',!u);box.classList.toggle('has',!!u);
+ if(u){if(box.dataset.u===u)return;box.dataset.u=u;const m=new Image;m.src=u;m.alt=el.querySelector('figcaption').textContent;box.replaceChildren(m)}
+ else{delete box.dataset.u;box.innerHTML=icon(el.dataset.i)+`<label class="btn">Add photo<input type="file" accept="image/*" id="p-in-${k}" data-up="${k}"></label>`}};
+const status=()=>{const n=KEYS.filter(k=>(text[k]||'').trim()).length,p=Object.keys(pics).length;
+ $('state').textContent=note||`${n} of ${KEYS.length} key answers and ${p} ${p===1?'photo':'photos'} added`;$('mode').textContent=edit?'Preview':'Fill in'};
+const say=t=>{note=t;status();clearTimeout(say.t);if(t==='Saved')say.t=setTimeout(()=>{note='';status()},1800)};
+const all=()=>{document.body.classList.toggle('edit',edit);slots.forEach(paint);figs.forEach(paintPic);status();if(live)nav()};
+const save=async k=>{if(!db||!ready||!dirty.has(k))return;if(busy[k])return;busy[k]=1;const v=text[k];say('Saving');
+ try{await db.doc('answers/'+k).set({text:v});if(text[k]===v)dirty.delete(k);say('Saved')}
+ catch(e){say('Not saved yet. Keep this page open and type again to retry.')}
+ busy[k]=0;if(dirty.has(k)&&text[k]!==v)save(k)};
+document.addEventListener('input',e=>{const el=e.target.closest('.slot');if(!el)return;const k=el.dataset.k;text[k]=e.target.value;dirty.add(k);mark(el);clearTimeout(timer[k]);timer[k]=setTimeout(()=>save(k),900)});
+document.addEventListener('focusout',e=>{const el=e.target.closest?.('.slot');if(el)save(el.dataset.k)});
+const flush=()=>[...dirty].forEach(save);addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>document.hidden&&flush());
+const shrink=file=>new Promise((ok,no)=>{const u=URL.createObjectURL(file),m=new Image;m.onerror=()=>{URL.revokeObjectURL(u);no(Error('type'))};m.onload=()=>{const q=Math.min(1,1600/Math.max(m.naturalWidth,m.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(m.naturalWidth*q);c.height=Math.round(m.naturalHeight*q);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(m,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(Error('type')),'image/jpeg',.86)};m.src=u});
+document.addEventListener('change',async e=>{const k=e.target.dataset?.up,f=e.target.files?.[0];if(!k||!f)return;say('Adding photo');
+ try{const b=await shrink(f),a=await assets.upload(b);await db.doc('photos/'+k).set({id:a.id});pics[k]='/_blob/'+a.id;paintPic(figs.find(x=>x.dataset.p===k));say('Saved')}
+ catch(x){e.target.value='';say(x.message==='type'?'That file could not be read. Try a JPG or a screenshot.':'Photo not added. Please try again.')}});
+document.addEventListener('click',async e=>{const k=e.target.dataset?.del;if(!k)return;
+ try{await db.doc('photos/'+k).delete();delete pics[k];paintPic(figs.find(x=>x.dataset.p===k));say('Saved')}catch(x){say('Photo not removed. Please try again.')}});
+$('mode').onclick=()=>{edit=!edit;all();go();dispatchEvent(new Event('scroll'))};
+all();
+(async()=>{if(!window.claude?.use)return;[db,assets]=await Promise.all([claude.use('db'),claude.use('assets')]);if(!db)return;
+ const got={};const open=()=>{if(!assets||ready||!got.a||!got.p)return;ready=true;clearTimeout(slow);note='';edit=KEYS.some(k=>!(text[k]||'').trim());$('draft').classList.add('on');all();go()};
+ const slow=setTimeout(()=>{if(assets&&!ready){$('draft').classList.add('on');$('mode').hidden=true;say('Still loading saved answers. Check your connection.')}},10000);
+ const lost=()=>{if(assets){$('draft').classList.add('on');say('Saved answers could not be reached. Reopen this page.')}};
+ db.collection('answers').limit(500).onSnapshot(q=>{q.docs.forEach(d=>{if(!dirty.has(d.id)&&!busy[d.id])text[d.id]=String(d.data()?.text??'')});slots.forEach(paint);status();nav();if(!q.metadata.fromCache){got.a=1;$('mode').hidden=false;open()}},lost);
+ db.collection('photos').limit(500).onSnapshot(q=>{for(const k in pics)if(!PHOTOS[k])delete pics[k];q.docs.forEach(d=>{const i=d.data()?.id;if(i)pics[d.id]='/_blob/'+encodeURIComponent(i)});figs.forEach(paintPic);status();nav();if(!q.metadata.fromCache){got.p=1;$('mode').hidden=false;open()}},lost);
+})();
+
+/* ---------- Navigation ---------- */
+const menu=open=>{$('menu').classList.toggle('open',open);$('toggle').setAttribute('aria-expanded',open)};
+const shown=id=>document.body.classList.contains('edit')||REQUIRED.includes(id)||!!$('p-'+id).querySelector('.filled');
+const nav=()=>{let L=0;document.querySelectorAll('[data-app]').forEach(a=>{const h=!edit&&!a.querySelector('.photo.filled');a.hidden=h;const t=a.querySelector('h2');if(!h)t.textContent=t.textContent.replace(/^Appendix \w/,'Appendix '+'ABCDEFG'[L++]);$('filters').querySelector(`[data-f="${a.dataset.app}"]`).hidden=h});let n=PAGES.findIndex(p=>p[0]===location.hash.slice(1));if(n<0)n=0;
+ PAGES.forEach(([id],i)=>{$('p-'+id).classList.toggle('show',i===n);const a=$('menu').children[i];i===n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ const vis=PAGES.map(p=>shown(p[0]));PAGES.forEach((p,i)=>{$('menu').children[i].hidden=!vis[i];if(i)$('doors').children[i-1].hidden=!vis[i]});
+ const p=PAGES.filter((_,i)=>i<n&&vis[i]).pop(),x=PAGES.find((_,i)=>i>n&&vis[i]);$('pager').innerHTML=(p?`<a class="btn" href="#${p[0]}">Back: ${p[1]}</a>`:'<span></span>')+(x?`<a class="btn on" href="#${x[0]}">Next: ${x[1]}</a>`:`<a class="btn on" href="#home">Back to home</a>`);};
+const go=()=>{nav();menu(false);const id=location.hash.slice(1);if(document.body.classList.contains('edit')||!ORDER.includes(id)||id==='home')scrollTo(0,0);else $('p-'+id).scrollIntoView()};
+/* ---------- Scroll motion: zoom in, zoom out ---------- */
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),still=matchMedia('(prefers-reduced-motion:reduce)'),root=document.documentElement;
+const hero=document.querySelector('.hero'),goods=document.querySelector('.goods'),items=[...goods.querySelectorAll('.good')],heads=[...document.querySelectorAll('.head')],side=document.querySelector('.side');
+const along=el=>{const b=el.getBoundingClientRect();return clamp(-b.top/Math.max(1,b.height-innerHeight))};
+let tick=0;const move=()=>{tick=0;const ed=document.body.classList.contains('edit'),H=innerHeight;
+ side.style.setProperty('--pr',clamp(scrollY/Math.max(1,root.scrollHeight-H)));
+ if(ed){$('here').textContent='';return}
+ let at=0;PAGES.forEach(([id],i)=>{if($('p-'+id).getBoundingClientRect().top<H*.35)at=i});$('here').textContent=at?PAGES[at][1]:'';
+ PAGES.forEach((_,i)=>{const a=$('menu').children[i];i===at?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ if(still.matches)return;
+ const p=along(hero);hero.style.setProperty('--p',p);hero.style.setProperty('--s',Math.exp(clamp(p/.62)*2.3));
+ const g=along(goods);items.forEach((el,i)=>{const q=clamp((g-i*.5)/.5);el.style.setProperty('--z',Math.exp((1-clamp(q/.6))*1.7));el.style.setProperty('--r',(1-clamp(q/.6))*(i?14:-14)+'deg');el.style.setProperty('--t',clamp((q-.45)*6));el.style.setProperty('--o',i?clamp((g-.47)*16):clamp((.5-g)*16))});
+ heads.forEach(el=>{const b=el.getBoundingClientRect();if(b.top<H*1.1&&b.bottom>-50)el.style.setProperty('--k',clamp((H-b.top)/(H*.62)))});
+ figs.forEach(el=>{if(!el.classList.contains('filled'))return;const b=el.getBoundingClientRect();if(b.top>H*1.1||b.bottom<-50)return;const q=clamp((H-b.top)/(H*.75));el.style.setProperty('--i',1.18-.18*q);el.style.setProperty('--i2',.78+.22*q)});
+ const l=document.querySelector('.lesson .slot');if(l){const b=l.getBoundingClientRect(),w=l.querySelectorAll('span'),q=clamp((H*.88-b.top)/(H*.5));w.forEach((x,i)=>x.style.setProperty('--w',clamp(q*(w.length+4)-i,.25)))}};
+const ask=()=>{if(!tick)tick=requestAnimationFrame(move)};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
+const count=el=>{const end=el.textContent,n=parseFloat(end.replace(/[^\d.]/g,'')),dp=(end.split('.')[1]||'').replace(/\D/g,'').length,t0=performance.now();el.setAttribute('aria-label',end);
+ const step=t=>{const q=clamp((t-t0)/1400),e=1-(1-q)**4;el.textContent=q<1?(n*e).toLocaleString('en',{minimumFractionDigits:dp,maximumFractionDigits:dp})+(end.endsWith('%')?'%':''):end;if(q<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const pop=[...document.querySelectorAll('.band:not(.head) :is(.card,.profile,.receipt,.scroll,.note,.doors a,.story>.photo,[data-app] .photo),.band:not(.head) .in>h2,footer .in')].filter(e=>!e.parentElement.closest('.card,.profile'));
+pop.forEach(e=>{e.classList.add('rv');const k=[...e.parentElement.children].filter(x=>x.matches('.card,.photo,a'));e.style.setProperty('--d',Math.max(0,k.indexOf(e))%3)});
+if('IntersectionObserver'in window){const io=new IntersectionObserver(l=>l.forEach(x=>{if(!x.isIntersecting)return;io.unobserve(x.target);x.target.classList.add('in-view');setTimeout(()=>x.target.classList.add('done'),1300);if(!still.matches)x.target.querySelectorAll('.big').forEach(count)}),{rootMargin:'0px 0px -8% 0px'});pop.forEach(e=>io.observe(e))}else pop.forEach(e=>e.classList.add('in-view'));
+const motion=()=>root.classList.toggle('mo',!still.matches);still.addEventListener?.('change',()=>{motion();ask()});motion();document.addEventListener('load',ask,true);
+addEventListener('hashchange',go);live=true;go();ask();
+$('toggle').onclick=()=>menu(!$('menu').classList.contains('open'));
+$('menu').onclick=e=>e.target.closest('a')&&menu(false);
+document.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>$(b.dataset.to).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
+$('filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ $('filters').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ document.querySelectorAll('[data-app]').forEach(s=>s.style.display=!b.dataset.f||s.dataset.app===b.dataset.f?'grid':'none')};
+}
+</script>
+</body>
+</html>
