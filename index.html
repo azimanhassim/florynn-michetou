@@ -114,6 +114,7 @@ td em{font-style:normal;background:var(--cream);border:1.5px solid var(--beige);
 [data-app][hidden],#filters .btn[hidden]{display:none!important}
 body:not(.edit) .sum:not(:has(.filled)){display:none}
 .story .note{background:var(--white)}.profile .pic.has{border-radius:50%}.goe{align-items:center}.goe .tri{grid-template-columns:1fr}.goe .big{font-size:clamp(50px,6vw,84px)}
+.split{display:grid;gap:26px;grid-template-columns:minmax(0,1fr)}.split .pic.has img,.split img{max-height:none!important}.txt{gap:20px}.txt h3{margin-bottom:4px}@media(min-width:940px){.split{grid-template-columns:5fr 6fr;align-items:start}.split>.photo{position:sticky;top:84px}}
 
 /* ---------- 4. Apple-style motion on top of the same bakery look ---------- */
 @font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(nunito-latin-400-normal.woff2) format("woff2")}
@@ -198,8 +199,8 @@ h2{font-size:clamp(38px,5.4vw,64px)}.big{font-size:clamp(66px,8vw,104px)}.card{b
 <main><div class="draft" id="draft"><span id="state" role="status"></span><button class="btn" id="mode">Preview</button></div>
 
 <section class="page show" id="p-home">
-<div class="hero"><div class="stage"><div class="awn"></div><div class="copy"><h1>Individual Achievement Report</h1><p class="sub">My Entrepreneurship Journey with Michetou</p>
-<p>Welcome to my report on Michetou, a small dessert business selling mini cheesekut and mantou buttermilk. These pages show what I did and what I learned along the way.</p>
+<div class="hero"><div class="stage"><div class="awn"></div><div class="copy"><h1>Individual Assignment</h1><p class="sub">Florynn Jaynice Jacob</p>
+<p>Welcome to my personal website. I am Florynn Jaynice Jacob, BI25110350, from Section 13 APK.</p>
 <a class="btn on" href="#learning">Read my learning experiences</a></div>
 <div class="zoom"><svg class="scene" viewBox="0 0 640 440" role="img" aria-label="The Michetou bun mascot behind a bakery counter with mini cheesekut cups and a bowl of mantou buttermilk">
 <path d="M110 440V210C110 90 200 26 320 26s210 64 210 184v230Z" fill="#FFF5E8" stroke="#80513D" stroke-width="5"/>
@@ -235,17 +236,12 @@ const INFO = {
   "lecturer": "Dr Thara Atikah binti Zainal",
   "group": "Group 15, Michetou",
   "role": "Publicity",
-  "section": "Section 13, APK",
-  "overall": "Through my efforts in publicity, I helped increase brand awareness for MICHETOU and attract more customers, contributing to the success of our business.",
   "job-1": "I promoted Michetou on social media so that more people would know about our business.",
   "job-2": "I created promotional posters for Instagram and took part in creating promotional content for TikTok.",
   "job-3": "Before we started selling, I looked into how to attract customers. I also searched for content ideas and discussed them with my group members.",
   "job-4": "I introduced our mini cheesekut and mantou buttermilk through our promotional content.",
   "job-5": "At the APK carnival on 8 December 2026, I helped to decorate the booth, pack the food and arrange the products.",
   "job-6": "At the booth, I promoted our products and called people over. Customers asked about the price and product details.",
-  "done-1": "I created attractive Instagram posts and stories to promote MICHETOU's products, share updates and attract more customers.",
-  "done-2": "I helped to create promotional videos on TikTok, showcasing our products in a creative and engaging way.",
-  "done-3": "I contributed in calling for customers and packaging the food during the expo day, ensuring a smooth ordering process and good customer experience.",
   "sale-1": "Throughout my involvement in MICHETOU, I contributed to the business's sales and promotional activities through various responsibilities. One of my main contributions was creating promotional posters for Instagram to introduce our products, attract potential customers, and increase brand awareness. I also participated in creating promotional content for TikTok to reach a wider audience and make our products more recognisable.",
   "sale-2": "Besides online promotion, I also contributed to customer engagement by helping to make phone calls to potential customers and promote our products during the business activities. This allowed me to improve my communication skills and gain more confidence when interacting with customers.",
   "sale-3": "During the expo day, I also assisted with packaging food orders to ensure that customers received their products properly. This experience taught me the importance of teamwork, time management, and responsibility in handling business operations, especially during busy periods.",
@@ -254,7 +250,6 @@ const INFO = {
   "learn-k": "One of the most important things I learned was the importance of marketing and publicity in promoting a business. I learned how social media platforms such as Instagram and TikTok can be used to introduce products, attract potential customers, and increase brand awareness. I also gained a better understanding of how customer engagement and product presentation can influence customers' interest in purchasing a product.",
   "learn-s": "Throughout this project, I improved my creativity and communication skills. Designing promotional posters for Instagram and participating in TikTok content creation helped me become more creative in presenting products to the audience. I also improved my communication skills by helping to contact customers and promote our products. In addition, assisting with food packaging during the expo helped me develop better teamwork, time management, and practical working skills.",
   "learn-a": "This project taught me to become more responsible, cooperative, and committed when completing assigned tasks. Working together with other team members helped me understand the importance of teamwork and respecting different opinions. I also learned to be more confident, adaptable, and willing to take on new responsibilities, especially when facing challenges during the preparation and expo day.",
-  "biggest": "Through this project, I have learned the value of creativity, teamwork and effective communication.",
   "story-1": "My main motivation throughout the MICHETOU business project is the opportunity to gain new experiences, develop my skills, and contribute to the success of the business. I believe that participating in this project is a valuable opportunity for me to apply the knowledge I have learned in class while experiencing the actual challenges of running a business.",
   "story-2": "One of the things that motivates me is the opportunity to improve my creativity and communication skills. Through designing promotional posters for Instagram and participating in TikTok content creation, I feel encouraged to explore new ideas and find creative ways to attract customers. I am also motivated to become more confident when communicating with customers and promoting our products.",
   "story-3": "Besides personal development, teamwork is another important source of motivation for me. Working together with my group members encourages me to give my best effort and fulfil my responsibilities. Seeing everyone's contributions and efforts towards achieving our business goals inspires me to stay committed and support the team whenever needed.",
@@ -262,8 +257,8 @@ const INFO = {
   "story-5": "Overall, my motivation comes from the desire to learn, gain practical experience, and become a better individual through this project. I am proud to be part of MICHETOU and hope to use the knowledge and skills I have gained in my future studies, career, and entrepreneurial journey."
 };
 const PHOTOS = {
-  'profile':'florynn.jpg','go-1':'goecommerce2.jpg','done-photo-1':'team.jpg','done-photo-2':'story.jpg','done-photo-3':'expo.jpg',
-  'A-1':'cheesekut.jpg','A-2':'mantou.jpg','B-1':'booth.jpg','B-2':'expo.jpg','C-1':'team.jpg','C-2':'story.jpg','D-1':'feedback1.jpg','D-2':'feedback2.jpg'
+  'p-publicity':'publicity.jpg','go-1':'goe-month.jpg','go-2':'goecommerce2.jpg','p-sales':'achievement.jpg','p-learning':'learning.jpg','p-motivation':'motivation.jpg',
+  'A-1':'booth.jpg','A-2':'team.jpg','A-3':'feedback1.jpg','A-4':'transactions.jpg'
 };
 
 /* ---------- Reusable components ---------- */
@@ -272,7 +267,7 @@ const blank=(key,ask,small)=>`<span class="slot" data-k="${key}" data-a="${esc(a
 const mine=(label,key,ask)=>`<div class="w"><span class="lab">${label}</span>${blank(key,ask)}</div>`;
 const wait=t=>`<p class="wait">${t}</p>`;
 /* The answers that matter most. The rest are optional extras. */
-const KEYS=['name', 'studentId', 'programme', 'course', 'lecturer', 'group', 'role', 'section', 'overall', 'job-1', 'job-2', 'job-3', 'job-4', 'job-5', 'job-6', 'done-1', 'done-2', 'done-3', 'sale-1', 'sale-2', 'sale-3', 'sale-4', 'learn-intro', 'learn-k', 'learn-s', 'learn-a', 'biggest', 'story-1', 'story-2', 'story-3', 'story-4', 'story-5'];
+const KEYS=['name', 'studentId', 'programme', 'course', 'lecturer', 'group', 'role', 'job-1', 'job-2', 'job-3', 'job-4', 'job-5', 'job-6', 'sale-1', 'sale-2', 'sale-3', 'sale-4', 'learn-intro', 'learn-k', 'learn-s', 'learn-a', 'story-1', 'story-2', 'story-3', 'story-4', 'story-5'];
 const guide=t=>`<div class="guide"><b>Idea to think about, not shown to readers</b>${t}</div>`;
 const icon=n=>`<svg aria-hidden="true"><use href="#${n}"/></svg>`;
 const photo=(key,cap,ic='cup')=>`<figure class="photo empty" data-p="${key}" data-i="${ic}"><div class="pic"></div><figcaption>${cap}</figcaption><div class="tools"><button class="btn" data-del="${key}">Remove photo</button></div></figure>`;
@@ -342,34 +337,26 @@ const slug=t=>t.toLowerCase().replace(/[^a-z]+/g,'-');
 const proof=e=>e?`<div><span class="lab">Evidence from Michetou</span><p>${e}</p></div>`:'';
 const learnCard=([t,d,e,q])=>`<div class="card ans"><h3>${t}</h3>${blank('learn-'+slug(t),q)}${guide(d+' '+e)}</div>`;
 
-const APP=[
-['A','Product pictures','cup',['Mini cheesekut, from our Instagram video','Mantou buttermilk, close up']],
-['B','Business activities','mascot',['Our booth at the APK carnival','Expo day']],
-['C','Social media','spark',['Meet our team posts on our Instagram page','Instagram story, 2 December 2026']],
-['D','Customer reviews','heart',['Customer feedback, part 1','Customer feedback, part 2']]];
-const para=(t,k)=>`<div class="card only"><h3>${t}</h3>${blank(k,t)}</div>`;
+const split=(key,cap,inner)=>`<div class="split">${photo(key,cap,'mascot')}<div class="card only txt">${inner}</div></div>`;
+const paras=(k,n)=>Array.from({length:n},(_,i)=>blank(k+(i+1),'')).join('');
 
-/* ---------- Pages: the words follow Florynn's own website ---------- */
+/* ---------- Pages: same order, words and posters as Florynn's own website ---------- */
 const PAGES=[
 ['home','Home','Start here'],
-['about','About me','Who I am and my role',()=>head('About me','Welcome to my personal website.')
-+band(`<div class="profile need">${photo('profile','Florynn, Publicity','mascot')}<div style="display:grid;gap:18px"><h2>Nice to meet you</h2><dl>${[['Name','name'],['Student ID','studentId'],['Programme','programme'],['Course','course'],['Section','section'],['Lecturer','lecturer'],['Group','group'],['Role','role']].map(([l,k])=>`<div><dt>${l}</dt><dd>${blank(k,l,1)}</dd></div>`).join('')}</dl></div></div>`,'pinkb')],
-['jobs','Job scope','Publicity',()=>head('Job scope','My work as Publicity in MICHETOU.','10%')
-+band(`<div class="grid">${JOBS.map((t,i)=>`<article class="card"><svg width="42" height="42" aria-hidden="true"><use href="#${['heart','spark','star'][i%3]}"/></svg><h3>${t}</h3>${blank('job-'+(i+1),t)}</article>`).join('')}</div>`)],
-['completed','Job completed','My personal achievement',()=>head('Job completed','My personal achievement in publicity.')
-+band(`<div class="grid">${['Instagram content','TikTok content','Expo day support'].map((t,i)=>`<article class="card">${photo('done-photo-'+(i+1),['Our Instagram page','Our Instagram story','Expo day'][i])}<h3>${t}</h3>${blank('done-'+(i+1),t)}</article>`).join('')}</div>${para('Overall contribution','overall')}`)],
-['sales','Go-eCommerce report','My sales record',()=>head('Go-eCommerce report','My sales record and my contribution to our sales.','10% for the report and 10% for personal sales')
-+band(`<h2>Screen capture of my report</h2><div class="two goe">${photo('go-1',"Go-eCommerce summary for Michetou, 2026. The entries follow our group's projected figures, shared among eight members.",'bowl')}<div class="tri">${[['RM223.70','Yearly sales'],['RM181.96','Yearly expenses'],['RM41.74','Total profit']].map(([n,t])=>`<div class="card"><span class="big">${n}</span><b>${t}</b></div>`).join('')}</div></div>`)
-+band(`<h2>Personal sales achievement and contribution</h2><div class="two">${para('Online promotion','sale-1')}${para('Customer engagement','sale-2')}${para('Expo day','sale-3')}${para('Overall','sale-4')}</div>`,'pinkb')],
-['learning','Learning experiences','Knowledge, skills, attitude',()=>head('Learning experiences','Grow, learn, improve.','45%, the biggest section')
-+band(`<div class="card lesson"><h2>Overall reflection</h2>${blank('biggest','My reflection')}</div>${para('My experience','learn-intro')}`)
-+[['Knowledge','learn-k','pinkb'],['Skills','learn-s','white'],['Attitude','learn-a','peachb']].map(([t,k,c])=>band(`<h2 id="${t}">${t}</h2><div class="card only">${blank(k,t)}</div>`,c)).join('')],
+['publicity','Publicity','My job scope',()=>head('Publicity','My job scope in MICHETOU.','10%')
++band(split('p-publicity','Florynn, Publicity',JOBS.map((t,i)=>`<div><h3>${t}</h3>${blank('job-'+(i+1),t)}</div>`).join('')))],
+['sales','Go-eCommerce Report','Sales and expenses',()=>head('Go-eCommerce Report','Sales, expenses and profit.','10%')
++band(`<div class="two">${photo('go-1','Monthly performance','bowl')}${photo('go-2','Yearly performance','bowl')}</div><p>The entries follow our group's projected figures, shared among eight members.</p>`)],
+['personal','Personal Sales Achievement & Contribution','What I contributed',()=>head('Personal Sales Achievement & Contribution','What I contributed to MICHETOU.','10%')
++band(split('p-sales','Personal achievement',paras('sale-',4)),'pinkb')],
+['learning','Learning Experiences','Knowledge, skills, attitude',()=>head('Learning Experiences','Grow, learn, improve.','45%, the biggest section')
++band(split('p-learning','Learning experiences',blank('learn-intro','')+[['Knowledge','learn-k'],['Skills','learn-s'],['Attitude','learn-a']].map(([t,k])=>`<div><h3 id="${t}">${t}</h3>${blank(k,t)}</div>`).join('')))],
 ['motivation','Motivation','What keeps me going',()=>head('Motivation','To grow, to contribute, and to make a difference.','10%')
-+band(['My main motivation','Creativity and confidence','Teamwork','Seeing MICHETOU grow','Overall'].map((t,i)=>`<div class="story"><div class="note"><h2>${t}</h2>${blank('story-'+(i+1),t)}</div></div>`).join(''),'peachb')],
-['appendices','Appendices','Evidence gallery',()=>head('Appendices','Photographs and screenshots that support this report.')
-+band(`<div class="jump" id="filters"><button class="btn" data-f="" aria-pressed="true">All evidence</button>${APP.map(([l,t])=>`<button class="btn" data-f="${l}" aria-pressed="false">${t}</button>`).join('')}</div>${APP.map(([l,t,ic,c])=>`<section data-app="${l}" style="display:grid;gap:22px;padding-top:10px"><h2>Appendix ${l}: ${t}</h2><div class="tri">${c.map((x,i)=>photo(l+'-'+(i+1),x,ic)).join('')}</div></section>`).join('')}`)]];
++band(split('p-motivation','Motivation',paras('story-',5)),'peachb')],
+['appendices','Appendices','Evidence',()=>head('Appendices','Photographs and screenshots that support this report.')
++band(`<div class="tri">${['Our booth at the APK carnival','Meet our team, on our Instagram page','Customer feedback'].map((x,i)=>photo('A-'+(i+1),x,'heart')).join('')}</div>${photo('A-4','Go-eCommerce transaction list','bowl')}`)]];
 
-const ORDER=['home','about','jobs','completed','sales','learning','motivation','appendices'],REQUIRED=ORDER;
+const ORDER=['home','publicity','sales','personal','learning','motivation','appendices'],REQUIRED=ORDER;
 /* ---------- Render ---------- */
 $('products').innerHTML=PRODUCTS.map(([i,t,d])=>`<div class="good"><div class="gz">${icon(i)}</div><div class="info"><h3>${t}</h3><p>${d}</p></div></div>`).join('');
 $('doors').innerHTML=PAGES.slice(1).map(([id,t,d])=>`<a href="#${id}"><b>${t}</b><span>${d}</span></a>`).join('');
@@ -420,7 +407,7 @@ all();
 /* ---------- Navigation ---------- */
 const menu=open=>{$('menu').classList.toggle('open',open);$('toggle').setAttribute('aria-expanded',open)};
 const shown=id=>document.body.classList.contains('edit')||REQUIRED.includes(id)||!!$('p-'+id).querySelector('.filled');
-const nav=()=>{let L=0;document.querySelectorAll('[data-app]').forEach(a=>{const h=!edit&&!a.querySelector('.photo.filled');a.hidden=h;const t=a.querySelector('h2');if(!h)t.textContent=t.textContent.replace(/^Appendix \w/,'Appendix '+'ABCDEFG'[L++]);$('filters').querySelector(`[data-f="${a.dataset.app}"]`).hidden=h});let n=PAGES.findIndex(p=>p[0]===location.hash.slice(1));if(n<0)n=0;
+const nav=()=>{let n=PAGES.findIndex(p=>p[0]===location.hash.slice(1));if(n<0)n=0;
  PAGES.forEach(([id],i)=>{$('p-'+id).classList.toggle('show',i===n);const a=$('menu').children[i];i===n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  const vis=PAGES.map(p=>shown(p[0]));PAGES.forEach((p,i)=>{$('menu').children[i].hidden=!vis[i];if(i)$('doors').children[i-1].hidden=!vis[i]});
  const p=PAGES.filter((_,i)=>i<n&&vis[i]).pop(),x=PAGES.find((_,i)=>i>n&&vis[i]);$('pager').innerHTML=(p?`<a class="btn" href="#${p[0]}">Back: ${p[1]}</a>`:'<span></span>')+(x?`<a class="btn on" href="#${x[0]}">Next: ${x[1]}</a>`:`<a class="btn on" href="#home">Back to home</a>`);};
@@ -449,17 +436,15 @@ let tick=0;const move=()=>{tick=0;const ed=document.body.classList.contains('edi
 const ask=()=>{if(!tick)tick=requestAnimationFrame(move)};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
 const count=el=>{const end=el.textContent,n=parseFloat(end.replace(/[^\d.]/g,'')),dp=(end.split('.')[1]||'').replace(/\D/g,'').length,t0=performance.now();el.setAttribute('aria-label',end);
  const step=t=>{const q=clamp((t-t0)/1400),e=1-(1-q)**4;el.textContent=q<1?(end.startsWith('RM')?'RM':'')+(n*e).toLocaleString('en',{minimumFractionDigits:dp,maximumFractionDigits:dp})+(end.endsWith('%')?'%':''):end;if(q<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
-const pop=[...document.querySelectorAll('.band:not(.head) :is(.card,.profile,.receipt,.scroll,.note,.doors a,.story>.photo,[data-app] .photo),.band:not(.head) .in>h2,footer .in')].filter(e=>!e.parentElement.closest('.card,.profile'));
+const pop=[...document.querySelectorAll('.band:not(.head) :is(.card,.profile,.receipt,.scroll,.note,.doors a,.story>.photo,.two>.photo,.tri>.photo,.in>.photo),.band:not(.head) .in>h2,footer .in')].filter(e=>!e.parentElement.closest('.card,.profile'));
 pop.forEach(e=>{e.classList.add('rv');const k=[...e.parentElement.children].filter(x=>x.matches('.card,.photo,a'));e.style.setProperty('--d',Math.max(0,k.indexOf(e))%3)});
 if('IntersectionObserver'in window){const io=new IntersectionObserver(l=>l.forEach(x=>{if(!x.isIntersecting)return;io.unobserve(x.target);x.target.classList.add('in-view');setTimeout(()=>x.target.classList.add('done'),1300);if(!still.matches)x.target.querySelectorAll('.big').forEach(count)}),{rootMargin:'0px 0px -8% 0px'});pop.forEach(e=>io.observe(e))}else pop.forEach(e=>e.classList.add('in-view'));
-const motion=()=>root.classList.toggle('mo',!still.matches);still.addEventListener?.('change',()=>{motion();ask()});motion();document.addEventListener('load',ask,true);
+const motion=()=>root.classList.toggle('mo',!still.matches);still.addEventListener?.('change',()=>{motion();ask()});motion();document.addEventListener('load',ask,true);addEventListener('load',()=>{if(location.hash.length>1)go()});
 addEventListener('hashchange',go);live=true;go();ask();
 $('toggle').onclick=()=>menu(!$('menu').classList.contains('open'));
 $('menu').onclick=e=>e.target.closest('a')&&menu(false);
 document.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>$(b.dataset.to).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
-$('filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;
- $('filters').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
- document.querySelectorAll('[data-app]').forEach(s=>s.style.display=!b.dataset.f||s.dataset.app===b.dataset.f?'grid':'none')};
+
 }
 </script>
 </body>
