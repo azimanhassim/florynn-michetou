@@ -112,6 +112,7 @@ td em{font-style:normal;background:var(--cream);border:1.5px solid var(--beige);
 @media(max-width:600px){.head .in{grid-template-columns:minmax(0,1fr)}.head .in>svg{display:none}.head .txt{padding:20px;justify-self:stretch}footer .in{grid-template-columns:minmax(0,1fr)}.prod{grid-template-columns:84px minmax(0,1fr)}.prod svg{width:84px;height:84px}.wide th:first-child{width:118px}th,td{padding:11px 12px}.line li{grid-template-columns:38px minmax(0,1fr);gap:10px}.line li>svg{width:38px;height:32px}.line li:not(:last-child)::before{left:17px;top:38px}dl div{grid-template-columns:1fr;gap:3px}}
 @media print{.side,.draft,.pager,.jump{display:none!important}body{display:block}.page{display:block;break-before:page}}
 [data-app][hidden],#filters .btn[hidden]{display:none!important}
+body:not(.edit) .sum:not(:has(.filled)){display:none}
 
 /* ---------- 4. Apple-style motion on top of the same bakery look ---------- */
 @font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(nunito-latin-400-normal.woff2) format("woff2")}
@@ -135,8 +136,8 @@ h2{font-size:clamp(38px,5.4vw,64px)}.big{font-size:clamp(66px,8vw,104px)}.card{b
 .copy{display:grid;gap:12px;justify-items:center;padding:14px 18px 0}.copy h1{font-size:min(clamp(48px,8.6vw,112px),12svh)}.copy .sub{font:700 clamp(27px,2.8vw,38px)/1.05 Gaegu,cursive}.copy p:not(.sub){font-size:clamp(16px,1.35vw,19px);line-height:1.5;max-width:60ch}
 .zoom{width:min(92vw,660px,62svh);aspect-ratio:640/440;position:relative}.hero .scene{width:100%;height:auto;max-width:none;margin:0}.veil{display:none}
 .claim{padding:70px 18px;background:var(--cream);width:100%}.claim h2{font-size:clamp(60px,11vw,150px)}
-.goods .stage{background:var(--cream);gap:60px}.good{display:grid;justify-items:center;gap:20px}.gz{width:min(66vw,400px);height:min(48svh,420px);position:relative}.gz svg{width:100%;height:100%}.good h3{font-size:clamp(46px,7vw,92px)}.good p{font-size:clamp(18px,1.9vw,23px);max-width:44ch}.good .info{display:grid;gap:12px;justify-items:center}
-.mo body:not(.edit) .hero{height:300svh}.mo body:not(.edit) .goods{height:400svh}
+.goods .stage{background:var(--cream);gap:26px 50px;grid-template-columns:repeat(2,minmax(0,520px));justify-content:center}@media(max-width:700px){.goods .stage{grid-template-columns:minmax(0,1fr)}.gz{width:52vw!important;height:20svh!important}.good{gap:10px!important}.good .info{gap:6px!important}}.good{display:grid;justify-items:center;gap:20px}.gz{width:min(60vw,340px);height:min(40svh,340px);position:relative}.gz svg{width:100%;height:100%}.good h3{font-size:clamp(32px,4vw,56px)}.good p{font-size:clamp(16px,1.5vw,20px);max-width:44ch}.good .info{display:grid;gap:12px;justify-items:center}
+.mo body:not(.edit) .hero{height:300svh}.mo body:not(.edit) .goods{height:230svh}
 .mo body:not(.edit) .stage{position:sticky;top:0;height:100svh;align-content:center}
 .mo body:not(.edit) .hero{margin-top:-60px}.mo body:not(.edit) .hero .stage{align-content:space-between;padding-top:60px}
 .mo body:not(.edit) .copy{opacity:calc(1 - var(--p,0)*6);transform:translateY(calc(var(--p,0)*-180px)) scale(calc(1 - var(--p,0)*.5))}
@@ -144,7 +145,7 @@ h2{font-size:clamp(38px,5.4vw,64px)}.big{font-size:clamp(66px,8vw,104px)}.card{b
 .mo body:not(.edit) .hero.moving .float{animation-play-state:paused}.mo body:not(.edit) :is(.copy,.claim,.veil,.good,.good .info){will-change:transform,opacity}
 .mo body:not(.edit) .veil{display:block;position:absolute;inset:0;background:var(--cream);opacity:clamp(0,calc((var(--p,0) - .46)*7),1);pointer-events:none}
 .mo body:not(.edit) .claim{position:absolute;inset:0;display:grid;place-content:center;background:none;pointer-events:none;opacity:clamp(0,calc((var(--p,0) - .58)*7),1);transform:scale(calc(1.5 - min(var(--p,0),.85)*.588))}
-.mo body:not(.edit) .good{position:absolute;inset:0;align-content:center;padding:70px 18px 20px;opacity:var(--o,1)}
+.mo body:not(.edit) .good{align-content:center}.mo body:not(.edit) .goods .stage{padding-top:70px}
 .mo body:not(.edit) .gz svg{position:absolute;inset:-50%;width:200%;height:200%;transform:scale(calc(var(--z,1)*.5)) rotate(var(--r,0deg));will-change:transform;backface-visibility:hidden}.mo body:not(.edit) .good .info{opacity:var(--t,1);transform:translateY(calc((1 - var(--t,1))*50px))}
 .mo body:not(.edit) .head{clip-path:inset(0 calc((1 - var(--k,1))*16vw) round calc((1 - var(--k,1))*130px))}
 .mo body:not(.edit) .head .txt{transform:scale(calc(.72 + var(--k,1)*.28))}
@@ -197,7 +198,7 @@ h2{font-size:clamp(38px,5.4vw,64px)}.big{font-size:clamp(66px,8vw,104px)}.card{b
 
 <section class="page show" id="p-home">
 <div class="hero"><div class="stage"><div class="awn"></div><div class="copy"><h1>Individual Achievement Report</h1><p class="sub">My Entrepreneurship Journey with Michetou</p>
-<p>Welcome to my report on Michetou, a small dessert business selling mini cheesekut and mantou buttermilk. These pages show what I did, what the numbers say and what I learned along the way.</p>
+<p>Welcome to my report on Michetou, a small dessert business selling mini cheesekut and mantou buttermilk. These pages show what I did and what I learned along the way.</p>
 <a class="btn on" href="#learning">Read my KSA reflection</a></div>
 <div class="zoom"><svg class="scene" viewBox="0 0 640 440" role="img" aria-label="The Michetou bun mascot behind a bakery counter with mini cheesekut cups and a bowl of mantou buttermilk">
 <path d="M110 440V210C110 90 200 26 320 26s210 64 210 184v230Z" fill="#FFF5E8" stroke="#80513D" stroke-width="5"/>
@@ -235,60 +236,44 @@ const INFO = {
   "role": "Publicity",
   "intro": "My name is Florynn Jaynice Jacob, a student at the Faculty of Computing and Informatics, Universiti Malaysia Sabah. In the Michetou project, I worked in publicity.",
   "roleDetail": "I was in charge of publicity. My job was to help more people get to know our business.",
-  "contribution": "I produced a promotional poster and five videos for Michetou, including a product introduction video. I also helped to set up and promote our booth at the APK carnival.",
-  "responsibilities": "I was responsible for publicity. This included making posters, creating content for social media and promoting our products so that more people would know about our business.\n\nMy official duties in our group's BMC report:\n1. Analyse market trends and prices to improve our promotion strategy.\n2. Plan and carry out special promotions and product launch campaigns.\n3. Build brand awareness through campus publicity and community networks.\n4. Manage physical displays such as the expo booth.",
+  "contribution": "I helped to set up and promote our booth at the APK carnival.",
+  "responsibilities": "I was responsible for publicity. This means helping more people to know about our business and our products.\n\nMy official duties in our group's BMC report:\n1. Analyse market trends and prices to improve our promotion strategy.\n2. Plan and carry out special promotions and product launch campaigns.\n3. Build brand awareness through campus publicity and community networks.\n4. Manage physical displays such as the expo booth.",
   "job-1": "I promoted Michetou on social media so that more people would know about our business.",
-  "job-2": "I made posters and videos for our social media.",
-  "job-3": "I introduced and promoted our products through a poster and videos.",
-  "done-1": "Product introduction video",
-  "done-result-1": "It introduced our products to people on social media.",
-  "done-2": "Product promotion poster",
-  "done-result-2": "It helped to promote our products and gave our social media more exposure.",
-  "done-3": "Promotional video to attract customers, made with Canva and CapCut",
-  "done-result-3": "The video took me about 1 to 2 hours. Our social media received more exposure, and our accounts now have 484 followers on Instagram, 127 on TikTok and 14 on Facebook.",
-  "saleMine": "As a publicity member, I supported sales by promoting our products on social media. Our group's financial report shows projected sales of RM1,789.50: 170 sets of Mini Mantou, 41 boxes of Mini Cheesekut and 95 single pieces. Shared equally among eight members, this is about RM223.69 each. It is a projected group share, not sales that I made alone. I recorded this projected share in Go-eCommerce, where it is rounded to RM223.70. The actual figures are still waiting for confirmation from our group's finance record.",
+  "job-3": "I introduced and promoted our products to people at our booth.",
+  "saleMine": "As a publicity member, I supported sales by promoting our products. Our group's financial report shows projected sales of RM1,789.50: 170 sets of Mini Mantou, 41 boxes of Mini Cheesekut and 95 single pieces. Shared equally among eight members, this is about RM223.69 each. It is a projected group share, not sales that I made alone. I recorded this projected share in Go-eCommerce, where it is rounded to RM223.70.",
   "totalSales": "",
   "customers": "",
   "unitsSold": "",
-  "step-5": "I created content for our social media. I looked for content ideas and discussed them with my group members before making the poster and videos.",
   "story-1": "I joined this project to gain experience in business and to learn how to promote a product.",
   "story-2": "I wanted to learn about business through real experience, especially how promotion works.",
   "story-3": "I stayed motivated when I saw the results of our group's work and felt the support of my group members.",
-  "story-4": "One problem I faced was finding ideas for interesting content. I looked for new ideas and discussed them with my group members so that our content would be more interesting.",
+  "story-4": "One problem was finding ideas for interesting content. I looked for new ideas and discussed them with my group members.",
   "peer-1": "Each member had their own task, such as managing the products, finance, sales and promotion.",
   "peer-4": "As a publicity member, I was responsible for the promotion side. Other members took care of the products, finance and sales.",
-  "peer-5": "My group members supported one another, and this kept me motivated. Discussing ideas together also helped me improve our content.",
+  "peer-5": "My group members supported one another, and this kept me motivated.",
   "peer-6": "We need to improve communication between members and our time management, so that the work can be more organised.",
   "learn-marketing-strategies": "I learned that promotion is very important for attracting customers' attention.",
   "learn-customer-behaviour": "I remember customers asking about the price and details of our products. From this, I realised that customers want to know more before they buy. We need to understand what they want and create content that suits their interests.",
-  "learn-digital-marketing": "My editing and design skills have improved. I am now better at making posters and promotional videos for social media. The product promotion video was one of the harder posts because I had to plan the idea, the sequence and the editing.",
   "learn-communication": "My communication skills have improved. I discussed content ideas with my group members during this project.",
   "learn-problem-solving": "When I had difficulty finding content ideas, I searched for new ideas and asked for input from my group members.",
-  "learn-creativity": "I tried new ideas so that our content would be more interesting.",
   "learn-responsibility": "I became more responsible in completing my publicity work.",
   "learn-confidence": "I became more confident in my own work.",
-  "learn-patience": "I needed a lot of patience when our content did not get the response I had hoped for. I learned not to give up easily and to keep trying to make more interesting content.",
+  "learn-patience": "I needed a lot of patience when our content did not get the response I had hoped for. I learned not to give up easily.",
   "learn-time-management": "I learned to manage my time so that my tasks could be completed within the given period.",
-  "learn-perseverance": "When a post did not do well, I kept trying and worked on making the next content more interesting.",
-  "learn-canva-and-presentation-design": "I used Canva and CapCut to make our product promotion video. I had to think about the idea, the order of the clips and the editing, and it took me about 1 to 2 hours.",
   "saleTalk": "Customers asked about the price and product information. This showed me that they want to know more before making a purchase.",
   "learn-understanding-entrepreneurship": "I learned that a business involves much more than selling. Planning, promotion, communication and teamwork all matter, and each member has a part in making them work.",
   "learn-teamwork": "I learned that a business depends on cooperation. I discussed content ideas with my group members, and their support helped me to continue.",
   "biggest": "Before Michetou, I thought business was only about selling products and making a profit. Now I understand that it also needs planning, promotion, communication and teamwork.",
-  "analysis": "In my opinion, Instagram was the most effective platform for Michetou because it has the most followers, with 484. It also makes it easy for us to share pictures, videos and product information with customers.",
   "done-4": "Supported the Michetou booth at the APK carnival",
   "done-date-4": "8 December 2026",
   "done-result-4": "I helped to decorate the booth, pack the food and arrange the products. I also promoted our products and called people over to our booth.",
   "job-5": "At our booth, I promoted our products and invited people to come over.",
   "step-4": "Before we started selling, I looked into ways to attract customers.",
   "step-3": "I helped to pack the food for our booth.",
-  "learn-sales-and-customer-service": "At the booth, I practised promoting our products face to face by calling people over and introducing what we sold.",
-  "done-5": "Thank you video for our customers",
-  "done-6": "Promotional video showing our product poster, with the text “where on this earth”",
-  "done-7": "Product video posted with the caption “Credits to our lovely customer”"
+  "learn-sales-and-customer-service": "At the booth, I practised promoting our products face to face by calling people over and introducing what we sold."
 };
 const PHOTOS = {
-  'go-1':'goecommerce.jpg','F-1':'transactions.jpg','A-1':'cheesekut.jpg','A-2':'mantou.jpg','A-3':'combo.jpg','done-photo-1':'intro-video.jpg','done-photo-2':'poster.jpg','done-photo-5':'thankyou-video.jpg','done-photo-6':'house-video.jpg','done-photo-7':'customer-video.jpg','done-photo-3':'promo-video.jpg','D-4':'promo-video.jpg','D-6':'intro-video.jpg','D-5':'thankyou-video.jpg','D-3':'poster.jpg','D-1':'story.jpg','D-2':'team.jpg',
+  'go-1':'goecommerce.jpg','F-1':'transactions.jpg','A-1':'cheesekut.jpg','A-2':'mantou.jpg','D-1':'story.jpg',
   'done-photo-4':'booth.jpg','B-1':'booth.jpg','C-1':'instagram.jpg','C-2':'tiktok.jpg','C-3':'facebook.jpg','E-1':'feedback1.jpg','E-2':'feedback2.jpg'
 };
 
@@ -389,19 +374,13 @@ const PAGES=[
 ['about','About me','Who I am and my role',()=>head('About me','The person behind this report, and my place in the Michetou team.')
 +band(`<div class="profile need">${photo('profile','My photograph','mascot')}<div style="display:grid;gap:18px"><h2>Nice to meet you</h2><dl>${[['Name','name','Full name'],['Student ID','studentId','Student ID'],['Programme','programme','Programme and university'],['Course','course','Course code and name'],['Lecturer','lecturer','Lecturer name'],['Group','group','Group name or number'],['Role','role','Role in Michetou']].map(([l,k,a])=>`<div><dt>${l}</dt><dd>${blank(k,a,1)}</dd></div>`).join('')}</dl>${wait('Profile details to be added.')}</div></div>`,'pinkb')
 +band(`<div class="two need">${wait('My introduction and role will be added here.')}<div class="card only"><h3>Personal introduction</h3>${blank('intro','Three or four sentences: where you are from, what you study and what you enjoy.')}</div><div class="card only"><h3>My role in the business</h3>${blank('roleDetail','What position did you hold, and what were you trusted to decide?')}</div><div class="card only"><h3>My contribution to the group</h3>${blank('contribution','What exists because of you? Name the work and its result.')}</div></div>`)],
-['jobs','Job scope','Six areas of work',()=>head('Job scope','The work I was given in Michetou, and what each job involved.','10%')
+['jobs','Job scope','My work in Michetou',()=>head('Job scope','The work I was given in Michetou, and what each job involved.','10%')
 +band(`<div class="card only"><h2>My responsibilities</h2>${blank('responsibilities','List your regular duties, for example posting, designing, preparing or selling.')}</div><div class="grid need">${wait('My job scope will be added here.')}${JOBS.map(([t,d,q],i)=>`<article class="card ans">${photo('job-photo-'+(i+1),'Evidence: '+t.toLowerCase(),['spark','star','cup','heart','bowl','bun'][i])}<h2 style="font-size:36px">${t}</h2><p>${d}</p>${mine('My part','job-'+(i+1),q)}</article>`).join('')}</div>`)],
 ['completed','Job completed','Tasks I finished',()=>head('Job completed','The tasks I finished for Michetou, with the result and evidence for each one.')
 +band(`<div class="grid need">${wait('My completed tasks will be added here.')}${[1,2,3,4,5,6,7].map(i=>`<article class="card ans">${photo('done-photo-'+i,'Evidence for this task',['spark','star','cup','heart','bowl','bun'][i%6])}${mine('Task completed','done-'+i,'What did you finish? For example: edited 3 TikTok videos.')}${mine('Date','done-date-'+i,'When?')}${mine('Result','done-result-'+i,'What happened because of it?')}</article>`).join('')}</div>`)],
-['ecommerce','Social media results','Posts, views and followers',()=>head('TikTok drew the most views, Instagram the most followers','Social media results: how Michetou performed on Instagram, TikTok, Facebook and WhatsApp.')
-+band(`<div class="tri">${[['7,889','Highest displayed views','TikTok, added up from 12 videos*'],['11.29%','Highest reported engagement rate','Instagram, with 103 total engagements'],['484','Largest follower base','Instagram, ahead of TikTok at 127']].map(([n,t,d])=>`<div class="card"><span class="big">${n}</span><div><b>${t}</b><p>${d}</p></div></div>`).join('')}</div>`,'pinkb')
-+band(`<h2>Platform comparison</h2><div class="scroll" tabindex="0" role="region" aria-label="Platform comparison table"><table class="wide"><thead><tr><th>Criteria</th>${PLAT.map(p=>`<th>${p}</th>`).join('')}</tr></thead><tbody>${DATA.map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c=>`<td>${NA(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-<p><b>* About the TikTok figure:</b> 7,889 is the sum of 12 displayed video views. It is not confirmed as a 30 day analytics total.</p><p><b>Source:</b> social media comparison on the Michetou group website. <b>N/A</b> means the figure is not available or does not apply.</p>${mine('How the 11.29% was calculated','rateMethod','Write the formula or the Instagram Insights screen this rate came from.')}`)
-+band(`<h2>Performance at a glance</h2><div class="two">${CHARTS.map(chart).join('')}</div><p>Pink marks the highest platform in each chart. Engagement rate is not charted because the platforms may not calculate it in the same way.</p>`,'white')
-+band(`<div class="card need"><h2>What the results mean to me</h2>${blank('analysis','In your own words: which platform worked best for Michetou, and why do you think so?')}${wait('My reading of these results will be added here.')}${guide('TikTok averaged about six times the views of an Instagram post, but Instagram has almost four times the followers. WhatsApp had no published content. What does that tell you?')}</div>`,'peachb')],
-['sales','Go-ecommerce sales report','My sales record',()=>head('Go-ecommerce sales report','My own sales for Michetou, with a screen capture of the report.','10% for the report and 10% for personal sales')
+['sales','Go-ecommerce sales report','My sales record',()=>head('Go-ecommerce sales report','Our Go-eCommerce record for Michetou, with a screen capture of the report.','10% for the report and 10% for personal sales')
 +band(`<h2>Screen capture of my sales report</h2><div class="shot need">${wait('The Go-ecommerce screen capture will be added here.')}${photo('go-1',"Go-eCommerce summary for Michetou, 2026. The sales entries of RM223.70 follow our group's projected sales, shared equally among eight members. They are not confirmed individual sales. Expenses are not complete: only my RM5.00 share of the booth fee is recorded.",'bowl')}</div>`)
-+band(`<h2>Personal sales achievement</h2><div class="two"><div class="receipt"><h2>Sales summary</h2><div>Total sales (RM)${blank('totalSales','Amount to add',1)}</div><div>Number of customers${blank('customers','Number to add',1)}</div><div>Products sold${blank('unitsSold','Number to add',1)}</div><p class="wait" style="padding-top:12px">Pending figures will be entered from the sales record in Appendix F.</p></div><div style="display:grid;gap:22px"><h2>Products promoted</h2>${prods}</div></div>`,'pinkb')
++band(`<h2>Personal sales achievement</h2><div class="two sum"><div class="receipt"><h2>Sales summary</h2><div>Total sales (RM)${blank('totalSales','Amount to add',1)}</div><div>Number of customers${blank('customers','Number to add',1)}</div><div>Products sold${blank('unitsSold','Number to add',1)}</div><p class="wait" style="padding-top:12px">Pending figures will be entered from the sales record in Appendix F.</p></div><div style="display:grid;gap:22px"><h2>Products promoted</h2>${prods}</div></div>`,'pinkb')
 +band(`<div class="two need">${wait('My sales reflection will be added here.')}${[['My individual sales contribution','saleMine','How did you sell: in person, by message or through a post? Which days?'],['Customer interactions','saleTalk','Who were your customers, and what did they usually ask before buying?'],['Sales results','saleResult','Which product sold better, and what does your record show?'],['Challenges in selling','saleHard','What made selling difficult, and how did you respond?']].map(([t,k,q])=>`<div class="card only"><h3>${t}</h3>${blank(k,q)}</div>`).join('')}</div>`)],
 ['preparation','Assignment preparation','From plan to report',()=>head('Assignment preparation','How I prepared for this project, stage by stage.','10%')
 +band(`<div class="need">${wait('My preparation notes will be added here.')}<ol class="line">${STEPS.map(([t,d],i)=>`<li class="ans">${icon('bun')}<div class="card"><div><h3>${t}</h3><p>${d}</p></div><div>${mine('Date and status','step-date-'+(i+1),'Dates, and done or in progress')}<div style="height:10px"></div>${mine('What I did','step-'+(i+1),'Your own task in this stage')}</div></div></li>`).join('')}</ol></div>`)],
@@ -417,7 +396,7 @@ const PAGES=[
 +band(`<div class="jump" id="filters"><button class="btn" data-f="" aria-pressed="true">All evidence</button>${APP.map(([l,t])=>`<button class="btn" data-f="${l}" aria-pressed="false">${t}</button>`).join('')}</div>${APP.map(([l,t,ic,c])=>`<section data-app="${l}" style="display:grid;gap:22px;padding-top:10px"><h2>Appendix ${l}: ${t}</h2><div class="tri need">${wait('Evidence to be added.')}${c.map((x,i)=>photo(l+'-'+(i+1),x,ic)).join('')}</div></section>`).join('')}`)]];
 
 /* Sections follow the order of the marking rubric. */
-const ORDER=['home','about','jobs','completed','sales','ecommerce','preparation','motivation','peers','learning','appendices'],REQUIRED=ORDER;
+const ORDER=['home','about','jobs','completed','sales','preparation','motivation','peers','learning','appendices'],REQUIRED=ORDER;
 PAGES.sort((a,b)=>ORDER.indexOf(a[0])-ORDER.indexOf(b[0]));
 /* ---------- Render ---------- */
 $('products').innerHTML=PRODUCTS.map(([i,t,d])=>`<div class="good"><div class="gz">${icon(i)}</div><div class="info"><h3>${t}</h3><p>${d}</p></div></div>`).join('');
@@ -481,7 +460,7 @@ const along=el=>{const b=el.getBoundingClientRect();return clamp(-b.top/Math.max
 /* The opening follows the scroll with a soft delay, so each wheel step or swipe becomes one continuous glide. */
 const soft=x=>x*x*(3-2*x),pos={p:-1,g:-1};let gid=0,last=0;
 const draw=()=>{const p=pos.p,g=pos.g;hero.style.setProperty('--p',p.toFixed(5));hero.style.setProperty('--s',Math.exp(soft(clamp(p/.7))*1.75).toFixed(5));hero.classList.toggle('moving',p>.002);
- items.forEach((el,i)=>{const q=clamp((g-i*.5)/.5),e=1-soft(clamp(q/.62));el.style.setProperty('--z',Math.exp(e*1.15).toFixed(5));el.style.setProperty('--r',(e*(i?12:-12)).toFixed(3)+'deg');el.style.setProperty('--t',soft(clamp((q-.42)*4)).toFixed(4));el.style.setProperty('--o',(i?soft(clamp((g-.46)*11)):soft(clamp((.54-g)*11))).toFixed(4))})};
+ const e=1-soft(clamp(g/.62));items.forEach((el,i)=>{el.style.setProperty('--z',Math.exp(e*.95).toFixed(5));el.style.setProperty('--r',(e*(i?12:-12)).toFixed(3)+'deg');el.style.setProperty('--t',soft(clamp((g-.4)*4)).toFixed(4))})};
 const glide=()=>{if(!gid){last=performance.now();gid=requestAnimationFrame(step)}};
 const step=t=>{const P=along(hero),G=along(goods),first=pos.p<0||Math.abs(P-pos.p)>.9&&Math.abs(G-pos.g)>.9,f=first?1:1-Math.exp(-Math.min(50,Math.max(1,t-last))/110);last=t;
  pos.p+=(P-pos.p)*f;pos.g+=(G-pos.g)*f;const end=Math.abs(P-pos.p)+Math.abs(G-pos.g)<.0004;if(end){pos.p=P;pos.g=G}draw();gid=end?0:requestAnimationFrame(step)};
